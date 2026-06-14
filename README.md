@@ -16,9 +16,14 @@ An autonomous invoice reconciliation agent for multi file type billing audits. I
 - [agent/chat_agent.py](agent/chat_agent.py) - Tool registry and Ollama tool-calling loop
 - [agent/mcp_server.py](agent/mcp_server.py) - MCP server exposing reconciliation tools
 - [agent/langgraph_orchestrator.py](agent/langgraph_orchestrator.py) - LangGraph workflow orchestration
+- [agent/tool_selector_model.py](agent/tool_selector_model.py) - Hybrid semantic matcher for routing user queries to tools
 - [service/utilities.py](service/utilities.py) - Vendor invoice ingestion utilities
 - [service/chromadb_service.py](service/chromadb_service.py) - Embedding and retrieval helper
+- [service/supabase_service.py](service/supabase_service.py) - Supabase insert wrapper for vendor invoice lines
+- [data/supabase_da.py](data/supabase_da.py) - Supabase client and insert helper
+- [data/chromadb_da.py](data/chromadb_da.py) - Chroma Cloud client wrapper
 - [data/pgsql_queries.py](data/pgsql_queries.py) - SQL queries for reconciliation
+- [test/assets](test/assets) - Sample invoice inputs used by the orchestrator
 
 ## Requirements
 
@@ -27,11 +32,23 @@ An autonomous invoice reconciliation agent for multi file type billing audits. I
 - PostgreSQL / Supabase connection for reconciliation queries
 - Chroma Cloud credentials if using embeddings
 
-Install dependencies:
+## Setup
+
+1) Create and activate a virtual environment.
+
+2) Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
+
+3) Set the environment variables listed below in your shell or env manager.
+
+4) Optional services:
+
+- Start Ollama if you plan to use the chat agent or LLM analysis.
+- Ensure your Postgres/Supabase connection is reachable for reconciliation queries.
+- Provide Chroma Cloud credentials if you want business-rule retrieval.
 
 ## Environment Variables
 
@@ -53,6 +70,10 @@ Chroma Cloud (optional for embeddings):
 - `CHROMA_API_KEY`
 - `CHROMA_TENANT`
 - `CHROMA_DATABASE`
+
+Ollama (only needed for chat agent or LangGraph analysis):
+
+- `OLLAMA_HOST` (optional, defaults to `http://localhost:11434` in code)
 
 ## Usage
 
@@ -83,6 +104,12 @@ python -m agent.langgraph_orchestrator
 ```
 
 This uses the invoice ID and vendor file path specified in [agent/langgraph_orchestrator.py](agent/langgraph_orchestrator.py).
+
+## File Expectations
+
+- Vendor input files must include a `ChargeAmount` column.
+- The optional Supabase insert flow expects `TrackingNumber`, `InvoiceNumber`, and `ChargeType` columns.
+- The sample file path in the orchestrator points to [test/assets](test/assets).
 
 ## Notes
 

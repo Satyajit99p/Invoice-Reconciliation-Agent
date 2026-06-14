@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     
     # Ollama Configuration
     OLLAMA_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-    OLLAMA_DEFAULT_MODEL: str = os.getenv("OLLAMA_DEFAULT_MODEL", "llama3.2")
+    OLLAMA_DEFAULT_MODEL: str = os.getenv("OLLAMA_DEFAULT_MODEL", "llama3.2:latest")
     OLLAMA_TIMEOUT: int = int(os.getenv("OLLAMA_TIMEOUT", "120"))
     
     # External Model APIs
@@ -128,10 +128,10 @@ def get_available_models() -> dict:
     
     # OpenAI models
     if settings.openai_configured:
-        models["openai"] = ["gpt-5.5 "]
+        models["openai"] = ["gpt-5.5"]
     
     # Anthropic models  
     if settings.anthropic_configured:
-        models["anthropic"] = ["claude-haiku-4-5", " claude-sonnet-4-5 ", " claude-sonnet-4-6"]
+        models["anthropic"] = ["claude-haiku-4-5", "claude-sonnet-4-5", "claude-sonnet-4-6"]
     
     return models

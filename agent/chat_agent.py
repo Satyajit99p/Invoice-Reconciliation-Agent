@@ -1,3 +1,5 @@
+import json
+
 import ollama
 from agent.tool_selector_model import SemanticMatcher
 from agent.models.model_apis import LLMClient
@@ -209,30 +211,25 @@ def process_user_intent(user_query, filtered_tool_name=None):
                 except TypeError as e:
                     tool_result = f"Error executing tool: Missing or invalid arguments. Details: {e}"
                 
-                # Create message format for tool response
-                tool_message = {
-                    'role': 'tool', 
-                    'content': str(tool_result), 
-                    'name': func_name
-                }
+                tool_json = json.dumps(tool_result, indent=2)
 
                 # Get original message format from raw response
                 if 'message' in normalized_response.raw_response:
                     response_message = normalized_response.raw_response['message']
                 else:
-                    response_message = {'role': 'assistant', 'content': normalized_response.content}
+                    response_message = {'role': 'assistant', 'content': f"The tool {func_name} response was:" + tool_json}
                 
                 # 4. Generate final conversational response
                 # For now, use the active model for final response too
                 if active_model == "ollama":
                     final_response = ollama.chat(
                         model='llama3.2',
-                        messages=messages + [response_message, tool_message]
+                        messages=messages + [response_message]
                     )
                     return final_response['message']['content']
                 else:
                     final_response = llm_client.chat_completions(
-                        messages=messages + [response_message, tool_message]
+                        messages=messages + [response_message],
                     )
                     return final_response.choices[0].message.content
                 

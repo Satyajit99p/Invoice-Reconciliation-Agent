@@ -241,7 +241,7 @@ async def check_ollama_model_availability(model_name: str) -> bool:
     try:
         import ollama
         models = ollama.list()
-        available_models = [model["name"] for model in models.get("models", [])]
+        available_models = [model.model for model in models.models]
         return model_name in available_models
     except Exception:
         return False
@@ -251,7 +251,7 @@ async def check_openai_model_availability(model_name: str) -> bool:
     """Check if specific OpenAI model is available."""
     try:
         # List of known OpenAI models
-        known_models = ["gpt-4", "gpt-3.5-turbo", "gpt-4-turbo", "gpt-4o"]
+        known_models = ["gpt-5.5"]
         return model_name in known_models and settings.openai_configured
     except Exception:
         return False
@@ -261,7 +261,7 @@ async def check_anthropic_model_availability(model_name: str) -> bool:
     """Check if specific Anthropic model is available."""
     try:
         # List of known Anthropic models
-        known_models = ["claude-3-sonnet", "claude-3-haiku", "claude-3-opus"]
+        known_models = ["claude-haiku-4-5", "claude-sonnet-4-5", "claude-sonnet-4-6"]
         return model_name in known_models and settings.anthropic_configured
     except Exception:
         return False
