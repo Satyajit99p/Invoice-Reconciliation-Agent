@@ -10,10 +10,10 @@ from typing import List
 from fastapi import APIRouter, HTTPException, UploadFile, File, Depends, BackgroundTasks
 from fastapi.responses import FileResponse
 
-from app.models.chat import FileResponse as FileResponseModel, FileStatus
-from app.core.config import settings, get_upload_path
+from backend.app.models.chat import FileResponse as FileResponseModel, FileStatus
+from backend.app.core.config import settings, get_upload_path
 from data.supabase_chat import chat_db
-from app.core.websocket_manager import ConnectionManager
+from backend.app.core.websocket_manager import ConnectionManager
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +30,7 @@ ALLOWED_MIME_TYPES = {
 
 def get_websocket_manager() -> ConnectionManager:
     """Get WebSocket manager dependency."""
-    from app.main import manager
+    from backend.app.main import manager
     return manager
 
 

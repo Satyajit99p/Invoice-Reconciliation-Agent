@@ -7,13 +7,14 @@ import asyncio
 import time
 import logging
 import traceback
+import json
 from typing import Any, Dict, List, Optional, Tuple
 from datetime import datetime
 
 from data.supabase_chat import chat_db
-from app.core.config import settings
-from app.core.websocket_manager import ConnectionManager
-from app.models.chat import ProcessStep, ProcessStatus, ToolCall, ProcessStepInfo
+from backend.app.core.config import settings
+from backend.app.core.websocket_manager import ConnectionManager
+from backend.app.models.chat import ProcessStep, ProcessStatus, ToolCall, ProcessStepInfo
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +26,17 @@ class EnhancedChatService:
         self.websocket_manager = websocket_manager
         self.semantic_matcher = None
         self._initialize_semantic_matcher()
+    
+    def _make_json_serializable(self, obj: Any) -> Any:
+        """Convert objects to JSON-serializable format, handling datetime objects."""
+        if isinstance(obj, datetime):
+            return obj.isoformat()
+        elif isinstance(obj, dict):
+            return {key: self._make_json_serializable(value) for key, value in obj.items()}
+        elif isinstance(obj, list):
+            return [self._make_json_serializable(item) for item in obj]
+        else:
+            return obj
     
     def _initialize_semantic_matcher(self):
         """Initialize semantic matcher (expensive operation - do once)."""
@@ -136,6 +148,7 @@ class EnhancedChatService:
             # Save messages to database
             chat_db.add_message(session_id, "user", user_message, metadata)
             
+            # Create assistant metadata and ensure all data is JSON-serializable
             assistant_metadata = {
                 "tool_calls": [tc.dict() for tc in tool_calls],
                 "model_used": model_used,
@@ -144,12 +157,15 @@ class EnhancedChatService:
                 "process_steps": [step.dict() for step in process_steps]
             }
             
+            # Convert all datetime objects to ISO strings for JSON serialization
+            assistant_metadata = self._make_json_serializable(assistant_metadata)
+            
             assistant_message = chat_db.add_message(
                 session_id, "assistant", response_content, assistant_metadata
             )
             
             # Return structured response
-            return {
+            response_data = {
                 "id": assistant_message["id"],
                 "session_id": session_id,
                 "role": "assistant",
@@ -162,6 +178,9 @@ class EnhancedChatService:
                 "process_steps": process_steps,
                 "confidence": confidence
             }
+            
+            # Ensure all datetime objects are JSON-serializable
+            return self._make_json_serializable(response_data)
             
         except Exception as e:
             logger.error(f"Error processing message for session {session_id}: {e}")
@@ -177,12 +196,18 @@ class EnhancedChatService:
             # Save error message  
             error_response = "I'm experiencing technical difficulties. Please try again in a moment."
             chat_db.add_message(session_id, "user", user_message, metadata)
+            
+            error_metadata = {
+                "error": str(e), 
+                "processing_time": time.time() - start_time
+            }
+            error_metadata = self._make_json_serializable(error_metadata)
+            
             error_message = chat_db.add_message(
-                session_id, "assistant", error_response, 
-                {"error": str(e), "processing_time": time.time() - start_time}
+                session_id, "assistant", error_response, error_metadata
             )
             
-            return {
+            error_response_data = {
                 "id": error_message["id"],
                 "session_id": session_id,
                 "role": "assistant", 
@@ -191,6 +216,9 @@ class EnhancedChatService:
                 "created_at": error_message["created_at"],
                 "error": str(e)
             }
+            
+            # Ensure all datetime objects are JSON-serializable
+            return self._make_json_serializable(error_response_data)
     
     async def _execute_chat_agent(self, session_id: str, user_message: str, 
                                  conversation_history: List[Dict], 
@@ -287,7 +315,7 @@ class EnhancedChatService:
     
     def _get_available_models(self) -> Dict[str, List[Dict]]:
         """Get available models from configuration."""
-        from app.core.config import get_available_models
+        from backend.app.core.config import get_available_models
         
         models_dict = get_available_models()
         

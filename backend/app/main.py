@@ -11,9 +11,9 @@ import os
 import logging
 from contextlib import asynccontextmanager
 
-from app.core.config import settings
-from app.api import chat, files, models
-from app.core.websocket_manager import ConnectionManager
+from backend.app.core.config import settings
+from backend.app.api import chat, files, models
+from backend.app.core.websocket_manager import ConnectionManager
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -22,6 +22,12 @@ logger = logging.getLogger(__name__)
 # Global WebSocket connection manager
 manager = ConnectionManager()
 
+import sys
+import os
+# Add project root to Python path
+project_root = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
+sys.path.insert(0, project_root)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -29,7 +35,8 @@ async def lifespan(app: FastAPI):
     # Startup
     logger.info("Starting Invoice Chat Interface API")
     logger.info(f"Environment: {settings.ENVIRONMENT}")
-    logger.info(f"CORS Origins: {settings.CORS_ORIGINS}")
+    cors_origins = [origin.strip() for origin in settings.CORS_ORIGINS.split(",")]
+    logger.info(f"CORS Origins: {cors_origins}")
     
     # Test database connection
     try:
@@ -69,9 +76,10 @@ def create_application() -> FastAPI:
     )
 
     # Configure CORS
+    cors_origins = [origin.strip() for origin in settings.CORS_ORIGINS.split(",")]
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.CORS_ORIGINS,
+        allow_origins=cors_origins,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["*"],
@@ -93,21 +101,21 @@ def create_application() -> FastAPI:
         }
 
     # WebSocket endpoint for real-time chat updates
-    @app.websocket("/ws/chat/{session_id}")
-    async def websocket_endpoint(websocket: WebSocket, session_id: str):
-        """WebSocket endpoint for real-time chat updates."""
-        await manager.connect(websocket, session_id)
-        try:
-            while True:
-                # Keep connection alive and handle any incoming messages
-                data = await websocket.receive_text()
-                # Echo back for connection testing (can be removed in production)
-                await manager.send_personal_message(f"Echo: {data}", session_id)
-        except WebSocketDisconnect:
-            await manager.disconnect(websocket, session_id)
-        except Exception as e:
-            logger.error(f"WebSocket error for session {session_id}: {e}")
-            await manager.disconnect(websocket, session_id)
+    # @app.websocket("/ws/chat/{session_id}")
+    # async def websocket_endpoint(websocket: WebSocket, session_id: str):
+    #     """WebSocket endpoint for real-time chat updates."""
+    #     await manager.connect(websocket, session_id)
+    #     try:
+    #         while True:
+    #             # Keep connection alive and handle any incoming messages
+    #             data = await websocket.receive_text()
+    #             # Echo back for connection testing (can be removed in production)
+    #             await manager.send_personal_message(f"Echo: {data}", session_id)
+    #     except WebSocketDisconnect:
+    #         await manager.disconnect(websocket, session_id)
+    #     except Exception as e:
+    #         logger.error(f"WebSocket error for session {session_id}: {e}")
+    #         await manager.disconnect(websocket, session_id)
 
     # Serve static files for uploaded content (with security considerations)
     if os.path.exists("uploads"):

@@ -74,9 +74,17 @@ const FileUpload = ({ sessionId }) => {
   const uploadFile = async (file) => {
     const fileId = Math.random().toString(36).substr(2, 9);
     
+    console.log('FileUpload: uploadFile called', { 
+      fileName: file.name, 
+      fileSize: file.size, 
+      fileType: file.type,
+      sessionId 
+    });
+    
     // Validate file before upload
     const validationError = validateFile(file);
     if (validationError) {
+      console.error('FileUpload: Validation failed', validationError);
       toast.error(validationError);
       return;
     }
@@ -157,11 +165,15 @@ const FileUpload = ({ sessionId }) => {
   };
 
   const onDrop = useCallback(async (acceptedFiles) => {
+    console.log('FileUpload: onDrop triggered', { acceptedFiles, sessionId });
+    
     if (!sessionId) {
+      console.error('FileUpload: No sessionId available');
       toast.error('No active session. Please refresh the page.');
       return;
     }
 
+    console.log('FileUpload: Starting upload for', acceptedFiles.length, 'files');
     for (const file of acceptedFiles) {
       await uploadFile(file);
     }
@@ -172,7 +184,25 @@ const FileUpload = ({ sessionId }) => {
     accept: acceptedTypes,
     maxSize: maxFileSize,
     multiple: true,
-    disabled: !sessionId
+    disabled: !sessionId,
+    onDropRejected: (fileRejections) => {
+      console.log('FileUpload: Files rejected', fileRejections);
+      fileRejections.forEach(({ file, errors }) => {
+        errors.forEach(error => {
+          if (error.code === 'file-too-large') {
+            toast.error(`File "${file.name}" is too large. Maximum size is ${formatFileSize(maxFileSize)}.`);
+          } else if (error.code === 'file-invalid-type') {
+            toast.error(`File "${file.name}" type not supported. Please use Excel, CSV, or PDF files.`);
+          } else {
+            toast.error(`File "${file.name}": ${error.message}`);
+          }
+        });
+      });
+    },
+    onError: (error) => {
+      console.error('FileUpload: Dropzone error', error);
+      toast.error('Error with file selection. Please try again.');
+    }
   });
 
   const removeFile = async (fileId) => {
@@ -188,6 +218,18 @@ const FileUpload = ({ sessionId }) => {
       console.error('Failed to remove file:', error);
       toast.error('Failed to remove file');
     }
+  };
+
+  const handleManualFileSelect = async (event) => {
+    const files = Array.from(event.target.files || []);
+    console.log('FileUpload: Manual file selection', files);
+    
+    if (files.length > 0) {
+      await onDrop(files);
+    }
+    
+    // Reset input value to allow selecting the same file again
+    event.target.value = '';
   };
 
   const downloadFile = async (file) => {
@@ -267,7 +309,11 @@ const FileUpload = ({ sessionId }) => {
           isDragActive ? 'drag-active' : ''
         } ${!sessionId ? 'opacity-50 cursor-not-allowed' : ''}`}
       >
-        <input {...getInputProps()} ref={fileInputRef} />
+        <input 
+          {...getInputProps()} 
+          ref={fileInputRef}
+          onChange={handleManualFileSelect}
+        />
         
         <div className="flex flex-col items-center space-y-2">
           <Upload className={`w-8 h-8 ${
@@ -281,6 +327,14 @@ const FileUpload = ({ sessionId }) => {
             <p className="text-xs text-gray-500 mt-1">
               Drag & drop or click to browse • Excel, CSV, PDF • Max {formatFileSize(maxFileSize)}
             </p>
+            <button
+              type="button"
+              className="mt-2 inline-flex items-center px-3 py-1.5 border border-gray-300 shadow-sm text-xs font-medium rounded text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={!sessionId}
+            >
+              Choose Files
+            </button>
           </div>
         </div>
       </div>

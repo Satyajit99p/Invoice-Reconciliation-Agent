@@ -179,7 +179,7 @@ def process_user_intent(user_query, filtered_tool_name=None):
     active_model = os.getenv("ACTIVE_MODEL")
 
     try:
-        if active_model == "ollama":
+        if active_model == "OLLAMA":
             raw_response = ollama.chat(
                 model='llama3.2',
                 messages=messages,
@@ -215,21 +215,22 @@ def process_user_intent(user_query, filtered_tool_name=None):
 
                 # Get original message format from raw response
                 if 'message' in normalized_response.raw_response:
-                    response_message = normalized_response.raw_response['message']
+                    response_message = [normalized_response.raw_response['message']]
                 else:
-                    response_message = {'role': 'assistant', 'content': f"The tool {func_name} response was:" + tool_json}
+                    response_message = [{'role': 'assistant', 'content': f"The tool {func_name} response was:" + tool_json},
+                                        {'role': 'user','content': 'Please use this tool response to continue with the invoice reconciliation.'}]
                 
                 # 4. Generate final conversational response
                 # For now, use the active model for final response too
-                if active_model == "ollama":
+                if active_model == "OLLAMA":
                     final_response = ollama.chat(
                         model='llama3.2',
-                        messages=messages + [response_message]
+                        messages=messages + response_message
                     )
                     return final_response['message']['content']
                 else:
                     final_response = llm_client.chat_completions(
-                        messages=messages + [response_message],
+                        messages=messages + response_message,
                     )
                     return final_response.choices[0].message.content
                 

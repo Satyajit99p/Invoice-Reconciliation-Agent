@@ -335,7 +335,7 @@ const ChatInterface = () => {
       </div>
 
       {/* File Upload Area */}
-      <FileUpload sessionId={sessionId} />
+      {/* <FileUpload sessionId={sessionId} /> */}
 
       {/* Process Indicator */}
       {processSteps.length > 0 && (

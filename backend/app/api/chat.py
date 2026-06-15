@@ -7,13 +7,13 @@ from typing import List
 from fastapi import APIRouter, HTTPException, Depends, BackgroundTasks
 from fastapi.responses import JSONResponse
 
-from app.models.chat import (
+from backend.app.models.chat import (
     CreateSessionRequest, SendMessageRequest, UpdateSessionRequest,
     SessionResponse, MessageResponse, ConversationResponse, SessionStatsResponse,
     ErrorResponse
 )
-from app.services.chat_service import get_chat_service, EnhancedChatService
-from app.core.websocket_manager import ConnectionManager
+from backend.app.services.chat_service import get_chat_service, EnhancedChatService
+from backend.app.core.websocket_manager import ConnectionManager
 from data.supabase_chat import chat_db
 
 logger = logging.getLogger(__name__)
@@ -24,7 +24,7 @@ router = APIRouter()
 def get_chat_service_dependency() -> EnhancedChatService:
     """Dependency to get chat service instance."""
     # Import here to avoid circular imports
-    from app.main import manager
+    from backend.app.main import manager
     return get_chat_service(manager)
 
 

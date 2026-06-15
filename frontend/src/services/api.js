@@ -14,7 +14,10 @@ const api = axios.create({
 // Request interceptor for logging
 api.interceptors.request.use(
   (config) => {
-    console.log(`API Request: ${config.method?.toUpperCase()} ${config.url}`);
+    console.log(`API Request: ${config.method?.toUpperCase()} ${config.url}`, {
+      headers: config.headers,
+      data: config.data instanceof FormData ? 'FormData' : config.data
+    });
     return config;
   },
   (error) => {
@@ -26,6 +29,7 @@ api.interceptors.request.use(
 // Response interceptor for error handling
 api.interceptors.response.use(
   (response) => {
+    console.log(`API Response: ${response.status} ${response.config.method?.toUpperCase()} ${response.config.url}`);
     return response;
   },
   (error) => {
@@ -35,9 +39,14 @@ api.interceptors.response.use(
       // Server responded with error status
       const { status, data } = error.response;
       console.error(`API Error ${status}:`, data);
+      
+      // Log CORS-related errors specifically
+      if (status === 0 || (status >= 400 && status < 500)) {
+        console.error('Possible CORS issue. Check browser network tab for details.');
+      }
     } else if (error.request) {
       // Request was made but no response received
-      console.error('No response received:', error.request);
+      console.error('No response received - possible CORS or network issue:', error.request);
     } else {
       // Error in setting up the request
       console.error('Request setup error:', error.message);
@@ -76,6 +85,8 @@ export const messageAPI = {
 // File API
 export const fileAPI = {
   upload: (sessionId, file, onProgress = null) => {
+    console.log('FileAPI: Starting upload', { sessionId, fileName: file.name, fileSize: file.size });
+    
     const formData = new FormData();
     formData.append('file', file);
     
@@ -84,6 +95,12 @@ export const fileAPI = {
         'Content-Type': 'multipart/form-data',
       },
       onUploadProgress: (progressEvent) => {
+        console.log('FileAPI: Upload progress', { 
+          loaded: progressEvent.loaded, 
+          total: progressEvent.total,
+          progress: progressEvent.total ? Math.round((progressEvent.loaded / progressEvent.total) * 100) : 0
+        });
+        
         if (onProgress && progressEvent.total) {
           const progress = (progressEvent.loaded / progressEvent.total) * 100;
           onProgress(Math.round(progress));

@@ -6,9 +6,9 @@ Handles model selection and availability for chat sessions.
 import logging
 from fastapi import APIRouter, HTTPException, Depends
 
-from app.models.chat import ModelsResponse, ModelInfo, SelectModelRequest
-from app.core.config import settings, get_available_models
-from app.services.chat_service import get_chat_service, EnhancedChatService
+from backend.app.models.chat import ModelsResponse, ModelInfo, SelectModelRequest
+from backend.app.core.config import settings, get_available_models
+from backend.app.services.chat_service import get_chat_service, EnhancedChatService
 from data.supabase_chat import chat_db
 
 logger = logging.getLogger(__name__)
@@ -17,7 +17,7 @@ router = APIRouter()
 
 def get_chat_service_dependency() -> EnhancedChatService:
     """Dependency to get chat service instance."""
-    from app.main import manager
+    from backend.app.main import manager
     return get_chat_service(manager)
 
 
@@ -54,6 +54,31 @@ async def list_available_models():
         logger.error(f"Error listing models: {e}")
         raise HTTPException(status_code=500, detail=f"Failed to list models: {str(e)}")
 
+@router.get("/models/health")
+async def check_models_health():
+    """Check health/availability of all configured model providers."""
+    try:
+        health_status = {}
+        
+        # Check Ollama
+        if settings.ollama_configured:
+            health_status["ollama"] = await check_ollama_health()
+        
+        # Check OpenAI
+        if settings.openai_configured:
+            health_status["openai"] = await check_openai_health()
+        
+        # Check Anthropic
+        if settings.anthropic_configured:
+            health_status["anthropic"] = await check_anthropic_health()
+        
+        return {
+            "status": "healthy" if any(health_status.values()) else "unhealthy",
+            "providers": health_status
+        }
+    except Exception as e:
+        logger.error(f"Error checking model health: {e}")
+        raise HTTPException(status_code=500, detail=f"Failed to check model health: {str(e)}")
 
 @router.get("/models/{provider}")
 async def list_provider_models(provider: str):
@@ -155,32 +180,6 @@ async def get_session_model(
         logger.error(f"Error getting model for session {session_id}: {e}")
         raise HTTPException(status_code=500, detail=f"Failed to get session model: {str(e)}")
 
-
-@router.get("/models/health")
-async def check_models_health():
-    """Check health/availability of all configured model providers."""
-    try:
-        health_status = {}
-        
-        # Check Ollama
-        if settings.ollama_configured:
-            health_status["ollama"] = await check_ollama_health()
-        
-        # Check OpenAI
-        if settings.openai_configured:
-            health_status["openai"] = await check_openai_health()
-        
-        # Check Anthropic
-        if settings.anthropic_configured:
-            health_status["anthropic"] = await check_anthropic_health()
-        
-        return {
-            "status": "healthy" if any(health_status.values()) else "unhealthy",
-            "providers": health_status
-        }
-    except Exception as e:
-        logger.error(f"Error checking model health: {e}")
-        raise HTTPException(status_code=500, detail=f"Failed to check model health: {str(e)}")
 
 
 # Helper functions

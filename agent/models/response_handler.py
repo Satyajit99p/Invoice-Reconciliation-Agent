@@ -41,11 +41,7 @@ class ResponseHandler:
         Returns:
             NormalizedResponse with normalized tool calls and content
             
-        Raises:
-            ValueError: If response format is invalid
         """
-        if not isinstance(response, dict):
-            raise ValueError("Ollama response must be a dictionary")
         
         try:
             message = response.get('message', {})
@@ -55,25 +51,21 @@ class ResponseHandler:
             # Normalize tool calls - Ollama already provides them in dict format
             normalized_tool_calls = []
             for call in tool_calls:
-                if isinstance(call, dict) and 'function' in call:
+                if 'function' in call:
                     # Ensure arguments are parsed as dict if they're JSON string
                     func_data = call['function']
                     arguments = func_data.get('arguments', {})
-                    
-                    if isinstance(arguments, str):
-                        try:
-                            arguments = json.loads(arguments)
-                        except json.JSONDecodeError:
-                            arguments = {}
-                    
+
+                    json_string = json.dumps(arguments['objects'])
+
                     normalized_call = {
                         'function': {
                             'name': func_data.get('name', ''),
-                            'arguments': arguments
+                            'arguments': json_string
                         }
                     }
                     normalized_tool_calls.append(normalized_call)
-            
+
             return NormalizedResponse(
                 content=content,
                 tool_calls=normalized_tool_calls,
