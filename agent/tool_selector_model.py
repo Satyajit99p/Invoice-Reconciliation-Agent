@@ -96,7 +96,7 @@ class SemanticMatcher:
         self.tfidf.fit(self.descriptions)
         self.desc_tfidf = self.tfidf.transform(self.descriptions)
 
-        print(f"✓ SemanticMatcher ready — {len(self.classes)} classes: {self.classes}\n")
+        print(f"SemanticMatcher ready — {len(self.classes)} classes: {self.classes}\n")
 
     # ── Main prediction ───────────────────────────────────────────────────────
 

@@ -138,6 +138,44 @@ export const modelAPI = {
   checkHealth: () => api.get('/models/health'),
 };
 
+// Reconciliation API
+export const reconciliationAPI = {
+  run: (invoiceId, file, onProgress = null) => {
+    console.log('ReconciliationAPI: Starting reconciliation', { 
+      invoiceId, 
+      fileName: file.name, 
+      fileSize: file.size 
+    });
+    
+    const formData = new FormData();
+    formData.append('invoice_id', invoiceId);
+    formData.append('file', file);
+    
+    return api.post('/reconciliation/run', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+      timeout: 120000, // 2 minutes timeout for reconciliation
+      onUploadProgress: (progressEvent) => {
+        console.log('ReconciliationAPI: Upload progress', { 
+          loaded: progressEvent.loaded, 
+          total: progressEvent.total,
+          progress: progressEvent.total ? Math.round((progressEvent.loaded / progressEvent.total) * 100) : 0
+        });
+        
+        if (onProgress && progressEvent.total) {
+          const progress = (progressEvent.loaded / progressEvent.total) * 100;
+          onProgress(Math.round(progress));
+        }
+      },
+    });
+  },
+  
+  health: () => api.get('/reconciliation/health'),
+  
+  info: () => api.get('/reconciliation/info'),
+};
+
 // Utility functions for error handling
 export const handleAPIError = (error) => {
   if (error.response) {

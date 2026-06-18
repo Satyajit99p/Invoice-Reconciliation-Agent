@@ -3,12 +3,13 @@ import { v4 as uuidv4 } from 'uuid';
 import toast from 'react-hot-toast';
 
 import MessageBubble from './MessageBubble';
-import FileUpload from './FileUpload';
+// import FileUpload from './FileUpload';
 import ModelSelector from './ModelSelector';
 import ProcessIndicator from './ProcessIndicator';
+import ReconciliationModal from './ReconciliationModal';
 import { useWebSocket } from '../hooks/useWebSocket';
 import { sessionAPI, messageAPI, handleAPIError } from '../services/api';
-import { Send, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
+import { Send, Loader2, AlertCircle, RefreshCw, Calculator } from 'lucide-react';
 
 const ChatInterface = () => {
   // State management
@@ -18,6 +19,9 @@ const ChatInterface = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isInitializing, setIsInitializing] = useState(true);
   const [error, setError] = useState(null);
+  
+  // Reconciliation modal state
+  const [showReconciliationModal, setShowReconciliationModal] = useState(false);
   
   // Process indicators
   const [processSteps, setProcessSteps] = useState([]);
@@ -265,6 +269,54 @@ const ChatInterface = () => {
     }
   };
 
+  const handleReconciliationSuccess = (report, invoiceId, fileName) => {
+    // Add reconciliation result as a system message
+    const reconciliationMessage = {
+      id: uuidv4(),
+      role: 'system',
+      content: formatReconciliationReport(report, invoiceId, fileName),
+      timestamp: new Date(),
+      type: 'reconciliation',
+      metadata: {
+        report,
+        invoiceId,
+        fileName
+      }
+    };
+    
+    setMessages(prev => [...prev, reconciliationMessage]);
+    
+    // Show success toast
+    toast.success(`Reconciliation completed for ${invoiceId}`);
+  };
+
+  const formatReconciliationReport = (report, invoiceId, fileName) => {
+    const { summary, issues, status, analysis } = report;
+    
+    return `## 📊 Reconciliation Report
+
+**Invoice ID:** ${invoiceId}  
+**File:** ${fileName}  
+**Status:** ${status === 'MATCH' ? '✅ MATCH' : '❌ MISMATCH'}
+
+### Financial Summary
+- **Excel Total:** $${summary.excel_total.toLocaleString()}
+- **System Total:** $${summary.system_total.toLocaleString()}
+- **Difference:** $${Math.abs(summary.difference).toLocaleString()} ${summary.difference !== 0 ? (summary.difference > 0 ? '(Excel higher)' : '(System higher)') : ''}
+
+### Issues Found
+- **Missing Tracking:** ${issues.missing_tracking} entries
+- **Duplicate Tracking:** ${issues.duplicate_tracking} entries  
+- **Mismatched Lines:** ${issues.mismatched_invoicelines} entries
+- **Failed Lines:** ${issues.failed_invoicelines} entries
+
+### Analysis
+${analysis}
+
+---
+*Reconciliation completed at ${new Date().toLocaleString()}*`;
+  };
+
   // Loading state
   if (isInitializing) {
     return (
@@ -313,6 +365,16 @@ const ChatInterface = () => {
         </div>
 
         <div className="flex items-center space-x-4">
+          <button
+            onClick={() => setShowReconciliationModal(true)}
+            className="btn-primary flex items-center space-x-2"
+            disabled={isLoading || isInitializing}
+            title="Run end-to-end invoice reconciliation"
+          >
+            <Calculator className="w-4 h-4" />
+            <span>Run Reconciliation</span>
+          </button>
+          
           <div className="flex items-center space-x-2">
             <div className={`w-2 h-2 rounded-full ${
               connectionStatus === 'connected' ? 'bg-success-400' :
@@ -334,8 +396,8 @@ const ChatInterface = () => {
         </div>
       </div>
 
-      {/* File Upload Area */}
-      {/* <FileUpload sessionId={sessionId} /> */}
+      {/* File Upload Area
+      { <FileUpload sessionId={sessionId} /> } */}
 
       {/* Process Indicator */}
       {processSteps.length > 0 && (
@@ -398,6 +460,13 @@ const ChatInterface = () => {
           Press Enter to send, Shift+Enter for new line
         </div>
       </div>
+
+      {/* Reconciliation Modal */}
+      <ReconciliationModal
+        isOpen={showReconciliationModal}
+        onClose={() => setShowReconciliationModal(false)}
+        onSuccess={handleReconciliationSuccess}
+      />
     </div>
   );
 };

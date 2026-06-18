@@ -12,7 +12,7 @@ import logging
 from contextlib import asynccontextmanager
 
 from backend.app.core.config import settings
-from backend.app.api import chat, files, models
+from backend.app.api import chat, files, models, reconciliation
 from backend.app.core.websocket_manager import ConnectionManager
 
 # Configure logging
@@ -89,6 +89,7 @@ def create_application() -> FastAPI:
     app.include_router(chat.router, prefix="/api/v1", tags=["chat"])
     app.include_router(files.router, prefix="/api/v1", tags=["files"])
     app.include_router(models.router, prefix="/api/v1", tags=["models"])
+    app.include_router(reconciliation.router, prefix="/api/v1", tags=["reconciliation"])
 
     # Health check endpoint
     @app.get("/health")
@@ -101,21 +102,21 @@ def create_application() -> FastAPI:
         }
 
     # WebSocket endpoint for real-time chat updates
-    # @app.websocket("/ws/chat/{session_id}")
-    # async def websocket_endpoint(websocket: WebSocket, session_id: str):
-    #     """WebSocket endpoint for real-time chat updates."""
-    #     await manager.connect(websocket, session_id)
-    #     try:
-    #         while True:
-    #             # Keep connection alive and handle any incoming messages
-    #             data = await websocket.receive_text()
-    #             # Echo back for connection testing (can be removed in production)
-    #             await manager.send_personal_message(f"Echo: {data}", session_id)
-    #     except WebSocketDisconnect:
-    #         await manager.disconnect(websocket, session_id)
-    #     except Exception as e:
-    #         logger.error(f"WebSocket error for session {session_id}: {e}")
-    #         await manager.disconnect(websocket, session_id)
+    @app.websocket("/ws/chat/{session_id}")
+    async def websocket_endpoint(websocket: WebSocket, session_id: str):
+        """WebSocket endpoint for real-time chat updates."""
+        await manager.connect(websocket, session_id)
+        try:
+            while True:
+                # Keep connection alive and handle any incoming messages
+                data = await websocket.receive_text()
+                # Echo back for connection testing (can be removed in production)
+                await manager.send_personal_message(f"Echo: {data}", session_id)
+        except WebSocketDisconnect:
+            await manager.disconnect(websocket, session_id)
+        except Exception as e:
+            logger.error(f"WebSocket error for session {session_id}: {e}")
+            await manager.disconnect(websocket, session_id)
 
     # Serve static files for uploaded content (with security considerations)
     if os.path.exists("uploads"):

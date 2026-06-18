@@ -124,8 +124,10 @@ def retrieve_rules(state: InvoiceState):
     query = "suggest invoicing error rules based on the following discrepancies: "
     
     status_messages = [d["statusMsg"] for d in state["failed_invoicelines"]]
+    
+    chroma_db = ChromaDB()
 
-    results = ChromaDB.retrieve(
+    results = chroma_db.retrieve(
     collection_name="invoice_reconciliation_rules",
     query=[query] + status_messages,
     n_results=5)
