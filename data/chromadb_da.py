@@ -22,7 +22,8 @@ class ChromaDB:
             metadatas=metadatas,
             ids=ids or [f"{collection_name}-{i}" for i in range(len(embeddings))],
             **({"documents": documents} if documents else {})
-        ) 
+        )
+         
     def retrieve(self, collection_name, query, n_results=5):
         collection = self.client.get_collection(collection_name)
         

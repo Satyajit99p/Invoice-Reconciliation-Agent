@@ -176,6 +176,46 @@ export const reconciliationAPI = {
   info: () => api.get('/reconciliation/info'),
 };
 
+// Documents API
+export const documentsAPI = {
+  upload: (files, onProgress = null) => {
+    console.log('DocumentsAPI: Starting document upload', { 
+      fileCount: files.length,
+      fileNames: files.map(f => f.name)
+    });
+    
+    const formData = new FormData();
+    
+    // Append multiple files
+    files.forEach((file) => {
+      formData.append('file', file);
+    });
+    
+    return api.post('/documents/upload', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+      timeout: 180000, // 3 minutes for multiple document processing
+      onUploadProgress: (progressEvent) => {
+        console.log('DocumentsAPI: Upload progress', { 
+          loaded: progressEvent.loaded, 
+          total: progressEvent.total,
+          progress: progressEvent.total ? Math.round((progressEvent.loaded / progressEvent.total) * 100) : 0
+        });
+        
+        if (onProgress && progressEvent.total) {
+          const progress = (progressEvent.loaded / progressEvent.total) * 100;
+          onProgress(Math.round(progress));
+        }
+      },
+    });
+  },
+  
+  health: () => api.get('/documents/health'),
+  
+  stats: () => api.get('/documents/stats'),
+};
+
 // Utility functions for error handling
 export const handleAPIError = (error) => {
   if (error.response) {

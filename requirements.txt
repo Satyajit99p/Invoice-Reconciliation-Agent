@@ -10,3 +10,5 @@ requests
 sentence-transformers
 supabase
 openai
+pdfplumber
+python-docx

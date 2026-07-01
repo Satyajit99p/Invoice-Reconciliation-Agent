@@ -7,9 +7,10 @@ import MessageBubble from './MessageBubble';
 import ModelSelector from './ModelSelector';
 import ProcessIndicator from './ProcessIndicator';
 import ReconciliationModal from './ReconciliationModal';
+import DocumentUploadModal from './DocumentUploadModal';
 import { useWebSocket } from '../hooks/useWebSocket';
 import { sessionAPI, messageAPI, handleAPIError } from '../services/api';
-import { Send, Loader2, AlertCircle, RefreshCw, Calculator } from 'lucide-react';
+import { Send, Loader2, AlertCircle, RefreshCw, Calculator, FileText } from 'lucide-react';
 
 const ChatInterface = () => {
   // State management
@@ -22,6 +23,7 @@ const ChatInterface = () => {
   
   // Reconciliation modal state
   const [showReconciliationModal, setShowReconciliationModal] = useState(false);
+  const [showDocumentUploadModal, setShowDocumentUploadModal] = useState(false);
   
   // Process indicators
   const [processSteps, setProcessSteps] = useState([]);
@@ -290,6 +292,27 @@ const ChatInterface = () => {
     toast.success(`Reconciliation completed for ${invoiceId}`);
   };
 
+  const handleDocumentUploadSuccess = (results) => {
+    // Add document upload result as a system message
+    const documentMessage = {
+      id: uuidv4(),
+      role: 'system',
+      content: formatDocumentUploadReport(results),
+      timestamp: new Date(),
+      type: 'document_upload',
+      metadata: {
+        results
+      }
+    };
+    
+    setMessages(prev => [...prev, documentMessage]);
+    
+    // Show success toast
+    const successCount = results.success_count;
+    const totalChunks = results.total_chunks_created;
+    toast.success(`Successfully processed ${successCount} document${successCount !== 1 ? 's' : ''} and created ${totalChunks} embeddings`);
+  };
+
   const formatReconciliationReport = (report, invoiceId, fileName) => {
     const { summary, issues, status, analysis } = report;
     
@@ -315,6 +338,33 @@ ${analysis}
 
 ---
 *Reconciliation completed at ${new Date().toLocaleString()}*`;
+  };
+
+  const formatDocumentUploadReport = (results) => {
+    const { total_files, success_count, failure_count, total_chunks_created, processed_documents, failed_documents } = results;
+    
+    return `## 📄 Document Upload Report
+
+**Total Files:** ${total_files}  
+**Successfully Processed:** ${success_count}  
+**Failed:** ${failure_count}  
+**Total Embeddings Created:** ${total_chunks_created}
+
+### Successfully Processed Documents
+${processed_documents.map(doc => 
+  `- **${doc.filename}** - ${doc.chunks_created} chunks created`
+).join('\n')}
+
+${failed_documents && failed_documents.length > 0 ? `### Failed Documents
+${failed_documents.map(doc => 
+  `- **${doc.filename}** - Error: ${doc.error}`
+).join('\n')}` : ''}
+
+### What this means:
+The uploaded documents have been processed and their content has been converted into ${total_chunks_created} searchable embeddings. These embeddings are now available in the knowledge base and will be used to provide additional context during invoice reconciliation processes.
+
+---
+*Uploaded on ${new Date().toLocaleString()}*`;
   };
 
   // Loading state
@@ -373,6 +423,16 @@ ${analysis}
           >
             <Calculator className="w-4 h-4" />
             <span>Run Reconciliation</span>
+          </button>
+          
+          <button
+            onClick={() => setShowDocumentUploadModal(true)}
+            className="btn-secondary flex items-center space-x-2"
+            disabled={isLoading || isInitializing}
+            title="Upload documents to knowledge base"
+          >
+            <FileText className="w-4 h-4" />
+            <span>Add Documents</span>
           </button>
           
           <div className="flex items-center space-x-2">
@@ -466,6 +526,12 @@ ${analysis}
         isOpen={showReconciliationModal}
         onClose={() => setShowReconciliationModal(false)}
         onSuccess={handleReconciliationSuccess}
+      />
+      
+      <DocumentUploadModal
+        isOpen={showDocumentUploadModal}
+        onClose={() => setShowDocumentUploadModal(false)}
+        onSuccess={handleDocumentUploadSuccess}
       />
     </div>
   );

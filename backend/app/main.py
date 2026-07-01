@@ -12,7 +12,7 @@ import logging
 from contextlib import asynccontextmanager
 
 from backend.app.core.config import settings
-from backend.app.api import chat, files, models, reconciliation
+from backend.app.api import chat, files, models, reconciliation, documents
 from backend.app.core.websocket_manager import ConnectionManager
 
 # Configure logging
@@ -90,6 +90,7 @@ def create_application() -> FastAPI:
     app.include_router(files.router, prefix="/api/v1", tags=["files"])
     app.include_router(models.router, prefix="/api/v1", tags=["models"])
     app.include_router(reconciliation.router, prefix="/api/v1", tags=["reconciliation"])
+    app.include_router(documents.router, prefix="/api/v1", tags=["documents"])
 
     # Health check endpoint
     @app.get("/health")
