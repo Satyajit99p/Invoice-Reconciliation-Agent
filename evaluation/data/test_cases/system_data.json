@@ -1,0 +1,2162 @@
+[
+  {
+    "trackingnumber": "TRK001_001",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 84.87,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_002",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 26.88,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_003",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 208.84,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_004",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "FUEL",
+    "chargeamount": 161.73,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_005",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 282.33,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_006",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 186.82,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_007",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 311.97,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_008",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 458.76,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_009",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 64.17,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_010",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "TAX",
+    "chargeamount": 47.01,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_011",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 479.72,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_012",
+    "invoiceid": "perfect_match_001",
+    "chargetype": "TAX",
+    "chargeamount": 342.29,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_001",
+    "invoiceid": "perfect_match_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 444.26,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_002",
+    "invoiceid": "perfect_match_002",
+    "chargetype": "FUEL",
+    "chargeamount": 392.19,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_003",
+    "invoiceid": "perfect_match_002",
+    "chargetype": "FUEL",
+    "chargeamount": 345.78,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_004",
+    "invoiceid": "perfect_match_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 62.3,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_005",
+    "invoiceid": "perfect_match_002",
+    "chargetype": "FUEL",
+    "chargeamount": 376.73,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_006",
+    "invoiceid": "perfect_match_002",
+    "chargetype": "TAX",
+    "chargeamount": 316.67,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_007",
+    "invoiceid": "perfect_match_002",
+    "chargetype": "HANDLING",
+    "chargeamount": 373.66,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_008",
+    "invoiceid": "perfect_match_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 298.87,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_009",
+    "invoiceid": "perfect_match_002",
+    "chargetype": "FUEL",
+    "chargeamount": 25.04,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_001",
+    "invoiceid": "perfect_match_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 451.95,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_002",
+    "invoiceid": "perfect_match_003",
+    "chargetype": "TAX",
+    "chargeamount": 239.57,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_003",
+    "invoiceid": "perfect_match_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 182.11,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_004",
+    "invoiceid": "perfect_match_003",
+    "chargetype": "INSURANCE",
+    "chargeamount": 224.84,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_005",
+    "invoiceid": "perfect_match_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 363.22,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_006",
+    "invoiceid": "perfect_match_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 144.34,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_007",
+    "invoiceid": "perfect_match_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 246.57,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_008",
+    "invoiceid": "perfect_match_003",
+    "chargetype": "FUEL",
+    "chargeamount": 324.05,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_001",
+    "invoiceid": "perfect_match_004",
+    "chargetype": "SHIPPING",
+    "chargeamount": 87.02,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_002",
+    "invoiceid": "perfect_match_004",
+    "chargetype": "INSURANCE",
+    "chargeamount": 442.02,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_003",
+    "invoiceid": "perfect_match_004",
+    "chargetype": "SHIPPING",
+    "chargeamount": 52.26,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_004",
+    "invoiceid": "perfect_match_004",
+    "chargetype": "HANDLING",
+    "chargeamount": 88.26,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_005",
+    "invoiceid": "perfect_match_004",
+    "chargetype": "HANDLING",
+    "chargeamount": 115.16,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_006",
+    "invoiceid": "perfect_match_004",
+    "chargetype": "INSURANCE",
+    "chargeamount": 313.21,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_007",
+    "invoiceid": "perfect_match_004",
+    "chargetype": "SHIPPING",
+    "chargeamount": 446.34,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_008",
+    "invoiceid": "perfect_match_004",
+    "chargetype": "SHIPPING",
+    "chargeamount": 179.84,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_009",
+    "invoiceid": "perfect_match_004",
+    "chargetype": "SHIPPING",
+    "chargeamount": 162.27,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_010",
+    "invoiceid": "perfect_match_004",
+    "chargetype": "SHIPPING",
+    "chargeamount": 13.07,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_001",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "HANDLING",
+    "chargeamount": 298.69,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_002",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 326.29,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_003",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "TAX",
+    "chargeamount": 274.17,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_004",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "TAX",
+    "chargeamount": 481.28,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_005",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "TAX",
+    "chargeamount": 270.03,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_006",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 76.79,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_007",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "FUEL",
+    "chargeamount": 185.68,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_008",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "HANDLING",
+    "chargeamount": 391.88,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_009",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "TAX",
+    "chargeamount": 42.69,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_010",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "SHIPPING",
+    "chargeamount": 16.85,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_011",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "TAX",
+    "chargeamount": 55.42,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_012",
+    "invoiceid": "perfect_match_005",
+    "chargetype": "HANDLING",
+    "chargeamount": 264.36,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_002",
+    "invoiceid": "missing_tracking_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 483.48,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_004",
+    "invoiceid": "missing_tracking_001",
+    "chargetype": "FUEL",
+    "chargeamount": 255.78,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_002",
+    "invoiceid": "missing_tracking_002",
+    "chargetype": "SHIPPING",
+    "chargeamount": 75.19,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_003",
+    "invoiceid": "missing_tracking_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 102.96,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_004",
+    "invoiceid": "missing_tracking_002",
+    "chargetype": "SHIPPING",
+    "chargeamount": 199.51,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_005",
+    "invoiceid": "missing_tracking_002",
+    "chargetype": "HANDLING",
+    "chargeamount": 16.55,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_006",
+    "invoiceid": "missing_tracking_002",
+    "chargetype": "TAX",
+    "chargeamount": 455.29,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_008",
+    "invoiceid": "missing_tracking_002",
+    "chargetype": "HANDLING",
+    "chargeamount": 42.85,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_010",
+    "invoiceid": "missing_tracking_002",
+    "chargetype": "FUEL",
+    "chargeamount": 48.23,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_002",
+    "invoiceid": "missing_tracking_003",
+    "chargetype": "TAX",
+    "chargeamount": 451.7,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_003",
+    "invoiceid": "missing_tracking_003",
+    "chargetype": "INSURANCE",
+    "chargeamount": 230.21,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_006",
+    "invoiceid": "missing_tracking_003",
+    "chargetype": "INSURANCE",
+    "chargeamount": 421.77,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_007",
+    "invoiceid": "missing_tracking_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 336.66,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_001",
+    "invoiceid": "missing_tracking_004",
+    "chargetype": "SHIPPING",
+    "chargeamount": 196.86,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_002",
+    "invoiceid": "missing_tracking_004",
+    "chargetype": "FUEL",
+    "chargeamount": 498.97,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_004",
+    "invoiceid": "missing_tracking_004",
+    "chargetype": "TAX",
+    "chargeamount": 278.08,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_007",
+    "invoiceid": "missing_tracking_004",
+    "chargetype": "HANDLING",
+    "chargeamount": 119.46,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_008",
+    "invoiceid": "missing_tracking_004",
+    "chargetype": "INSURANCE",
+    "chargeamount": 458.41,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_009",
+    "invoiceid": "missing_tracking_004",
+    "chargetype": "HANDLING",
+    "chargeamount": 117.02,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_001",
+    "invoiceid": "missing_tracking_005",
+    "chargetype": "SHIPPING",
+    "chargeamount": 369.85,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_003",
+    "invoiceid": "missing_tracking_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 295.74,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_001",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 215.8,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_002",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "TAX",
+    "chargeamount": 91.78,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_003",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 238.72,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_004",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 444.33,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_005",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 494.67,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_006",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 387.07,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_007",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 486.33,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_008",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 333.34,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_009",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "TAX",
+    "chargeamount": 268.57,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_010",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 251.85,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_011",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 144.03,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_012",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 403.11,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_012",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 403.11,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_013",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 313.82,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_014",
+    "invoiceid": "duplicate_entries_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 362.85,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_001",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "HANDLING",
+    "chargeamount": 153.3,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_002",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "FUEL",
+    "chargeamount": 29.89,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_003",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "TAX",
+    "chargeamount": 324.38,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_003",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "TAX",
+    "chargeamount": 324.38,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_004",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "FUEL",
+    "chargeamount": 128.9,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_004",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "FUEL",
+    "chargeamount": 128.9,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_005",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "SHIPPING",
+    "chargeamount": 149.96,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_006",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "TAX",
+    "chargeamount": 281.91,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_007",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "FUEL",
+    "chargeamount": 140.11,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_008",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "FUEL",
+    "chargeamount": 159.46,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_009",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "HANDLING",
+    "chargeamount": 410.49,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_010",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 192.29,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_011",
+    "invoiceid": "duplicate_entries_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 43.15,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_001",
+    "invoiceid": "duplicate_entries_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 230.9,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_002",
+    "invoiceid": "duplicate_entries_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 455.54,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_002",
+    "invoiceid": "duplicate_entries_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 455.54,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_003",
+    "invoiceid": "duplicate_entries_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 458.88,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_004",
+    "invoiceid": "duplicate_entries_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 189.4,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_005",
+    "invoiceid": "duplicate_entries_003",
+    "chargetype": "INSURANCE",
+    "chargeamount": 440.58,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_001",
+    "invoiceid": "duplicate_entries_004",
+    "chargetype": "INSURANCE",
+    "chargeamount": 48.6,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_001",
+    "invoiceid": "duplicate_entries_004",
+    "chargetype": "INSURANCE",
+    "chargeamount": 48.6,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_002",
+    "invoiceid": "duplicate_entries_004",
+    "chargetype": "HANDLING",
+    "chargeamount": 90.82,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_003",
+    "invoiceid": "duplicate_entries_004",
+    "chargetype": "INSURANCE",
+    "chargeamount": 461.56,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_004",
+    "invoiceid": "duplicate_entries_004",
+    "chargetype": "TAX",
+    "chargeamount": 335.09,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_004",
+    "invoiceid": "duplicate_entries_004",
+    "chargetype": "TAX",
+    "chargeamount": 335.09,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_005",
+    "invoiceid": "duplicate_entries_004",
+    "chargetype": "TAX",
+    "chargeamount": 331.87,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_006",
+    "invoiceid": "duplicate_entries_004",
+    "chargetype": "TAX",
+    "chargeamount": 136.01,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_001",
+    "invoiceid": "duplicate_entries_005",
+    "chargetype": "HANDLING",
+    "chargeamount": 207.92,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_002",
+    "invoiceid": "duplicate_entries_005",
+    "chargetype": "FUEL",
+    "chargeamount": 423.88,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_002",
+    "invoiceid": "duplicate_entries_005",
+    "chargetype": "FUEL",
+    "chargeamount": 423.88,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_003",
+    "invoiceid": "duplicate_entries_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 17.79,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_004",
+    "invoiceid": "duplicate_entries_005",
+    "chargetype": "SHIPPING",
+    "chargeamount": 416.14,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_005",
+    "invoiceid": "duplicate_entries_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 492.85,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_006",
+    "invoiceid": "duplicate_entries_005",
+    "chargetype": "TAX",
+    "chargeamount": 410.67,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_001",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 56.6,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_002",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 375.4,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_003",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "FUEL",
+    "chargeamount": 431.13,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_004",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 98.52,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_005",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 137.33,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_006",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "FUEL",
+    "chargeamount": 366.47,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_007",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 453.63,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_008",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "FUEL",
+    "chargeamount": 349.4180189117195,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_009",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 156.82,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_010",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "TAX",
+    "chargeamount": 125.61,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_011",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 229.39,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_012",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 213.54,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_013",
+    "invoiceid": "amount_mismatch_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 370.07215470291163,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_001",
+    "invoiceid": "amount_mismatch_002",
+    "chargetype": "TAX",
+    "chargeamount": 145.97,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_002",
+    "invoiceid": "amount_mismatch_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 429.8176011515565,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_003",
+    "invoiceid": "amount_mismatch_002",
+    "chargetype": "SHIPPING",
+    "chargeamount": 63.56,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_004",
+    "invoiceid": "amount_mismatch_002",
+    "chargetype": "HANDLING",
+    "chargeamount": 147.75,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_005",
+    "invoiceid": "amount_mismatch_002",
+    "chargetype": "HANDLING",
+    "chargeamount": 433.3,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_006",
+    "invoiceid": "amount_mismatch_002",
+    "chargetype": "FUEL",
+    "chargeamount": 407.2202559517125,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_007",
+    "invoiceid": "amount_mismatch_002",
+    "chargetype": "TAX",
+    "chargeamount": 162.51,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_008",
+    "invoiceid": "amount_mismatch_002",
+    "chargetype": "SHIPPING",
+    "chargeamount": 188.21,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_009",
+    "invoiceid": "amount_mismatch_002",
+    "chargetype": "FUEL",
+    "chargeamount": 369.12,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_010",
+    "invoiceid": "amount_mismatch_002",
+    "chargetype": "FUEL",
+    "chargeamount": 158.58,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_001",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 42.59075756380578,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_002",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "TAX",
+    "chargeamount": 204.82,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_003",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "TAX",
+    "chargeamount": 456.13,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_004",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "FUEL",
+    "chargeamount": 127.78,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_005",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "TAX",
+    "chargeamount": 283.23,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_006",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 369.15,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_007",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "TAX",
+    "chargeamount": 43.1,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_008",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 183.81181516171154,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_009",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 90.45,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_010",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 124.55,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_011",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "TAX",
+    "chargeamount": 264.9,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_012",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 201.25,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_013",
+    "invoiceid": "amount_mismatch_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 40.72,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_001",
+    "invoiceid": "amount_mismatch_004",
+    "chargetype": "HANDLING",
+    "chargeamount": 297.74,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_002",
+    "invoiceid": "amount_mismatch_004",
+    "chargetype": "INSURANCE",
+    "chargeamount": 279.5,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_003",
+    "invoiceid": "amount_mismatch_004",
+    "chargetype": "TAX",
+    "chargeamount": 74.71,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_004",
+    "invoiceid": "amount_mismatch_004",
+    "chargetype": "TAX",
+    "chargeamount": 294.89,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_005",
+    "invoiceid": "amount_mismatch_004",
+    "chargetype": "FUEL",
+    "chargeamount": 491.55,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_006",
+    "invoiceid": "amount_mismatch_004",
+    "chargetype": "FUEL",
+    "chargeamount": 47.04,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_007",
+    "invoiceid": "amount_mismatch_004",
+    "chargetype": "FUEL",
+    "chargeamount": 202.02958402981872,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_008",
+    "invoiceid": "amount_mismatch_004",
+    "chargetype": "FUEL",
+    "chargeamount": 440.83944390931583,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_001",
+    "invoiceid": "amount_mismatch_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 498.26,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_002",
+    "invoiceid": "amount_mismatch_005",
+    "chargetype": "TAX",
+    "chargeamount": 430.2402248489906,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_003",
+    "invoiceid": "amount_mismatch_005",
+    "chargetype": "SHIPPING",
+    "chargeamount": 38.87,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_004",
+    "invoiceid": "amount_mismatch_005",
+    "chargetype": "SHIPPING",
+    "chargeamount": 409.25,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_005",
+    "invoiceid": "amount_mismatch_005",
+    "chargetype": "FUEL",
+    "chargeamount": 374.46,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_006",
+    "invoiceid": "amount_mismatch_005",
+    "chargetype": "TAX",
+    "chargeamount": 22.37,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_007",
+    "invoiceid": "amount_mismatch_005",
+    "chargetype": "TAX",
+    "chargeamount": 303.05,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_008",
+    "invoiceid": "amount_mismatch_005",
+    "chargetype": "FUEL",
+    "chargeamount": 265.68,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_009",
+    "invoiceid": "amount_mismatch_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 135.8587087729611,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_010",
+    "invoiceid": "amount_mismatch_005",
+    "chargetype": "SHIPPING",
+    "chargeamount": 195.13,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_011",
+    "invoiceid": "amount_mismatch_005",
+    "chargetype": "TAX",
+    "chargeamount": 412.02,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_001",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "TAX",
+    "chargeamount": 60.59,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "INVALID_ADDRESS"
+  },
+  {
+    "trackingnumber": "TRK001_002",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "FUEL",
+    "chargeamount": 433.54,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_003",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "TAX",
+    "chargeamount": 100.64,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_004",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 157.49,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_005",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 216.14,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_006",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 66.77,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_007",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 42.47,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_008",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "TAX",
+    "chargeamount": 71.78,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_009",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "TAX",
+    "chargeamount": 121.89,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_010",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "HANDLING",
+    "chargeamount": 454.58,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_011",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "TAX",
+    "chargeamount": 448.15,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_012",
+    "invoiceid": "failed_invoices_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 106.03,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_001",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "TAX",
+    "chargeamount": 365.72,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "CUSTOMS_HOLD"
+  },
+  {
+    "trackingnumber": "TRK002_002",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 41.14,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_003",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 93.58,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_004",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 172.87,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_005",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "SHIPPING",
+    "chargeamount": 247.96,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_006",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "SHIPPING",
+    "chargeamount": 31.18,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_007",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "HANDLING",
+    "chargeamount": 368.62,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_008",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "TAX",
+    "chargeamount": 51.18,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_009",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "TAX",
+    "chargeamount": 59.83,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_010",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "FUEL",
+    "chargeamount": 446.22,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_011",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 317.58,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_012",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "SHIPPING",
+    "chargeamount": 210.34,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_013",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "SHIPPING",
+    "chargeamount": 494.78,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_014",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "INSURANCE",
+    "chargeamount": 489.15,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_015",
+    "invoiceid": "failed_invoices_002",
+    "chargetype": "SHIPPING",
+    "chargeamount": 473.8,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_001",
+    "invoiceid": "failed_invoices_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 54.51,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "PAYMENT_FAILED"
+  },
+  {
+    "trackingnumber": "TRK003_002",
+    "invoiceid": "failed_invoices_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 433.94,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_003",
+    "invoiceid": "failed_invoices_003",
+    "chargetype": "FUEL",
+    "chargeamount": 98.38,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_004",
+    "invoiceid": "failed_invoices_003",
+    "chargetype": "TAX",
+    "chargeamount": 38.05,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "INVALID_ADDRESS"
+  },
+  {
+    "trackingnumber": "TRK003_005",
+    "invoiceid": "failed_invoices_003",
+    "chargetype": "HANDLING",
+    "chargeamount": 108.69,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_006",
+    "invoiceid": "failed_invoices_003",
+    "chargetype": "TAX",
+    "chargeamount": 270.64,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_007",
+    "invoiceid": "failed_invoices_003",
+    "chargetype": "FUEL",
+    "chargeamount": 379.77,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_001",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "INSURANCE",
+    "chargeamount": 436.95,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_002",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "TAX",
+    "chargeamount": 337.52,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_003",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "FUEL",
+    "chargeamount": 352.71,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_004",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "TAX",
+    "chargeamount": 371.97,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_005",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "TAX",
+    "chargeamount": 82.83,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "CUSTOMS_HOLD"
+  },
+  {
+    "trackingnumber": "TRK004_006",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "FUEL",
+    "chargeamount": 311.26,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_007",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "TAX",
+    "chargeamount": 350.51,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "CUSTOMS_HOLD"
+  },
+  {
+    "trackingnumber": "TRK004_008",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "HANDLING",
+    "chargeamount": 387.97,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_009",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "SHIPPING",
+    "chargeamount": 102.85,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_010",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "HANDLING",
+    "chargeamount": 61.28,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_011",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "TAX",
+    "chargeamount": 34.03,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_012",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "SHIPPING",
+    "chargeamount": 38.9,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_013",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "INSURANCE",
+    "chargeamount": 426.57,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_014",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "FUEL",
+    "chargeamount": 87.09,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_015",
+    "invoiceid": "failed_invoices_004",
+    "chargetype": "TAX",
+    "chargeamount": 101.73,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_001",
+    "invoiceid": "failed_invoices_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 344.94,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "INVALID_ADDRESS"
+  },
+  {
+    "trackingnumber": "TRK005_002",
+    "invoiceid": "failed_invoices_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 325.84,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_003",
+    "invoiceid": "failed_invoices_005",
+    "chargetype": "TAX",
+    "chargeamount": 109.04,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "CUSTOMS_HOLD"
+  },
+  {
+    "trackingnumber": "TRK005_004",
+    "invoiceid": "failed_invoices_005",
+    "chargetype": "HANDLING",
+    "chargeamount": 227.46,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_005",
+    "invoiceid": "failed_invoices_005",
+    "chargetype": "SHIPPING",
+    "chargeamount": 458.35,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_006",
+    "invoiceid": "failed_invoices_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 220.77,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_002",
+    "invoiceid": "complex_scenario_001",
+    "chargetype": "FUEL",
+    "chargeamount": 353.43,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_002",
+    "invoiceid": "complex_scenario_001",
+    "chargetype": "FUEL",
+    "chargeamount": 353.43,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_003",
+    "invoiceid": "complex_scenario_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 63.33,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "PAYMENT_FAILED"
+  },
+  {
+    "trackingnumber": "TRK001_004",
+    "invoiceid": "complex_scenario_001",
+    "chargetype": "TAX",
+    "chargeamount": 195.63,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_005",
+    "invoiceid": "complex_scenario_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 438.51,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_006",
+    "invoiceid": "complex_scenario_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 438.5,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_007",
+    "invoiceid": "complex_scenario_001",
+    "chargetype": "FUEL",
+    "chargeamount": 135.3,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_008",
+    "invoiceid": "complex_scenario_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 352.12,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_009",
+    "invoiceid": "complex_scenario_001",
+    "chargetype": "SHIPPING",
+    "chargeamount": 475.19,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK001_010",
+    "invoiceid": "complex_scenario_001",
+    "chargetype": "INSURANCE",
+    "chargeamount": 337.36,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_002",
+    "invoiceid": "complex_scenario_002",
+    "chargetype": "FUEL",
+    "chargeamount": 30.48,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_002",
+    "invoiceid": "complex_scenario_002",
+    "chargetype": "FUEL",
+    "chargeamount": 30.48,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_003",
+    "invoiceid": "complex_scenario_002",
+    "chargetype": "TAX",
+    "chargeamount": 84.23,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "PAYMENT_FAILED"
+  },
+  {
+    "trackingnumber": "TRK002_004",
+    "invoiceid": "complex_scenario_002",
+    "chargetype": "TAX",
+    "chargeamount": 299.32,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK002_005",
+    "invoiceid": "complex_scenario_002",
+    "chargetype": "SHIPPING",
+    "chargeamount": 284.73,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_002",
+    "invoiceid": "complex_scenario_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 81.86,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_002",
+    "invoiceid": "complex_scenario_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 81.86,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_003",
+    "invoiceid": "complex_scenario_003",
+    "chargetype": "INSURANCE",
+    "chargeamount": 339.75,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "PAYMENT_FAILED"
+  },
+  {
+    "trackingnumber": "TRK003_004",
+    "invoiceid": "complex_scenario_003",
+    "chargetype": "FUEL",
+    "chargeamount": 63.51,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_005",
+    "invoiceid": "complex_scenario_003",
+    "chargetype": "FUEL",
+    "chargeamount": 106.97,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_006",
+    "invoiceid": "complex_scenario_003",
+    "chargetype": "INSURANCE",
+    "chargeamount": 288.99,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_007",
+    "invoiceid": "complex_scenario_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 133.65,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_008",
+    "invoiceid": "complex_scenario_003",
+    "chargetype": "SHIPPING",
+    "chargeamount": 392.02,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_009",
+    "invoiceid": "complex_scenario_003",
+    "chargetype": "FUEL",
+    "chargeamount": 426.57,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK003_010",
+    "invoiceid": "complex_scenario_003",
+    "chargetype": "FUEL",
+    "chargeamount": 93.66,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_002",
+    "invoiceid": "complex_scenario_004",
+    "chargetype": "TAX",
+    "chargeamount": 83.2,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_002",
+    "invoiceid": "complex_scenario_004",
+    "chargetype": "TAX",
+    "chargeamount": 83.2,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_003",
+    "invoiceid": "complex_scenario_004",
+    "chargetype": "SHIPPING",
+    "chargeamount": 295.56,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "PAYMENT_FAILED"
+  },
+  {
+    "trackingnumber": "TRK004_004",
+    "invoiceid": "complex_scenario_004",
+    "chargetype": "INSURANCE",
+    "chargeamount": 199.23,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_005",
+    "invoiceid": "complex_scenario_004",
+    "chargetype": "HANDLING",
+    "chargeamount": 319.37,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_006",
+    "invoiceid": "complex_scenario_004",
+    "chargetype": "SHIPPING",
+    "chargeamount": 223.94,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK004_007",
+    "invoiceid": "complex_scenario_004",
+    "chargetype": "TAX",
+    "chargeamount": 16.65,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_002",
+    "invoiceid": "complex_scenario_005",
+    "chargetype": "TAX",
+    "chargeamount": 129.78,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_002",
+    "invoiceid": "complex_scenario_005",
+    "chargetype": "TAX",
+    "chargeamount": 129.78,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_003",
+    "invoiceid": "complex_scenario_005",
+    "chargetype": "SHIPPING",
+    "chargeamount": 373.4,
+    "invoicelinestatus": "REJECTED",
+    "invoicelinestatusmsg": "PAYMENT_FAILED"
+  },
+  {
+    "trackingnumber": "TRK005_004",
+    "invoiceid": "complex_scenario_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 288.02,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_005",
+    "invoiceid": "complex_scenario_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 454.0,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_006",
+    "invoiceid": "complex_scenario_005",
+    "chargetype": "FUEL",
+    "chargeamount": 364.2,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  },
+  {
+    "trackingnumber": "TRK005_007",
+    "invoiceid": "complex_scenario_005",
+    "chargetype": "INSURANCE",
+    "chargeamount": 442.99,
+    "invoicelinestatus": "DELIVERED",
+    "invoicelinestatusmsg": "DELIVERED"
+  }
+]

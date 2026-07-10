@@ -11,6 +11,32 @@ from data.pgsql_queries import DUPLICATE_PARCELS, FAILED_PARCELS, MISMATCHED_PAR
 from service.utilities import Utility
 from service.chromadb_service import RagHelper
 
+# Import evaluation tracing (optional)
+try:
+    from evaluation.tracing import tracer
+    TRACING_AVAILABLE = True
+except ImportError:
+    TRACING_AVAILABLE = False
+    # Create dummy tracer for when evaluation module isn't available
+    class DummyTracer:
+        def trace_langgraph_node(self, name):
+            def decorator(func):
+                return func
+            return decorator
+        def trace_llm_call(self, name):
+            def decorator(func):
+                return func
+            return decorator
+        def trace_retrieval(self, name):
+            def decorator(func):
+                return func
+            return decorator
+        def trace_function(self, name):
+            def decorator(func):
+                return func
+            return decorator
+    tracer = DummyTracer()
+
 class InvoiceState(TypedDict):
     invoice_id: str
     file_path: str
@@ -33,6 +59,7 @@ class InvoiceState(TypedDict):
     final_report: Dict[str, Any]
 
 
+@tracer.trace_langgraph_node("ingest_excel")
 def ingest_excel(state: InvoiceState):
 
     total_amount = Utility.ingest_vendor_excel(state["file_path"])
@@ -42,6 +69,7 @@ def ingest_excel(state: InvoiceState):
         "excel_total": float(total_amount)
     }
 
+@tracer.trace_langgraph_node("compute_totals")
 def compute_totals(state: InvoiceState):
     with psycopg2.connect(
         host=os.getenv("SUPABASE_DB_HOST"),
@@ -60,11 +88,13 @@ def compute_totals(state: InvoiceState):
         "system_total": float(system_total)
     }
 
+@tracer.trace_langgraph_node("check_mismatch")
 def check_mismatch(state: InvoiceState):
     if abs(state["excel_total"] - state["system_total"]) < 1e-6:
         return {**state, "status": "MATCH"}
     return {**state, "status": "MISMATCH"}
 
+@tracer.trace_langgraph_node("fetch_discrepancies")
 def fetch_discrepancies(state: InvoiceState):
     with psycopg2.connect(
         host=os.getenv("SUPABASE_DB_HOST"),
@@ -119,6 +149,7 @@ def fetch_discrepancies(state: InvoiceState):
         "failed_invoicelines": failed
     }
 
+@tracer.trace_retrieval("business_rules")
 def retrieve_rules(state: InvoiceState):
 
     query = "suggest invoicing error rules based on the following discrepancies: "
@@ -141,6 +172,7 @@ def retrieve_rules(state: InvoiceState):
         "business_rules": rules
     }
 
+@tracer.trace_llm_call("llama3.2")
 def llm_analysis(state: InvoiceState):
 
     llm_localhost = ChatOllama(model="llama3.2", 
@@ -171,6 +203,7 @@ def llm_analysis(state: InvoiceState):
         "analysis": response.content
     }
 
+@tracer.trace_langgraph_node("generate_report")
 def generate_report(state: InvoiceState):
     return {
         **state,
@@ -192,6 +225,7 @@ def generate_report(state: InvoiceState):
         }
     }
 
+@tracer.trace_function("build_graph")
 def build_graph():
 
     builder = StateGraph(InvoiceState)

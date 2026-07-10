@@ -1,0 +1,6 @@
+test_case_id,success,execution_time,error,custom_financial_accuracy,custom_discrepancy_detection,custom_analysis_quality,custom_overall_pipeline,custom_status_accuracy
+perfect_match_001,True,221.70519614219666,None,0.0,1.0,0.81875,0.5546875,0.0
+perfect_match_002,True,31.073092460632324,None,0.0,1.0,0.8625,0.565625,0.0
+perfect_match_003,True,14.022902965545654,None,0.0,1.0,0.88125,0.5703125,0.0
+perfect_match_004,True,19.376460552215576,None,0.0,1.0,0.8625,0.565625,0.0
+perfect_match_005,True,17.66252899169922,None,0.0,1.0,0.81875,0.5546875,0.0

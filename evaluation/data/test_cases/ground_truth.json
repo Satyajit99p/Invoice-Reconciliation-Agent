@@ -1,0 +1,562 @@
+[
+  {
+    "invoice_id": "perfect_match_001",
+    "expected_status": "MATCH",
+    "expected_excel_total": 2655.3900000000003,
+    "expected_system_total": 2655.3900000000003,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [],
+    "expected_root_causes": []
+  },
+  {
+    "invoice_id": "perfect_match_002",
+    "expected_status": "MATCH",
+    "expected_excel_total": 2635.5,
+    "expected_system_total": 2635.5,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [],
+    "expected_root_causes": []
+  },
+  {
+    "invoice_id": "perfect_match_003",
+    "expected_status": "MATCH",
+    "expected_excel_total": 2176.65,
+    "expected_system_total": 2176.65,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [],
+    "expected_root_causes": []
+  },
+  {
+    "invoice_id": "perfect_match_004",
+    "expected_status": "MATCH",
+    "expected_excel_total": 1899.4499999999996,
+    "expected_system_total": 1899.4499999999996,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [],
+    "expected_root_causes": []
+  },
+  {
+    "invoice_id": "perfect_match_005",
+    "expected_status": "MATCH",
+    "expected_excel_total": 2684.13,
+    "expected_system_total": 2684.13,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [],
+    "expected_root_causes": []
+  },
+  {
+    "invoice_id": "missing_tracking_001",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 1187.5500000000002,
+    "expected_system_total": 739.2600000000002,
+    "expected_discrepancies": {
+      "missing_tracking": 3,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Missing tracking numbers in system"
+    ],
+    "expected_root_causes": [
+      "Data sync issue",
+      "Incomplete data transfer"
+    ]
+  },
+  {
+    "invoice_id": "missing_tracking_002",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 1609.7599999999998,
+    "expected_system_total": 940.5799999999997,
+    "expected_discrepancies": {
+      "missing_tracking": 3,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Missing tracking numbers in system"
+    ],
+    "expected_root_causes": [
+      "Data sync issue",
+      "Incomplete data transfer"
+    ]
+  },
+  {
+    "invoice_id": "missing_tracking_003",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 2667.8,
+    "expected_system_total": 1440.3400000000001,
+    "expected_discrepancies": {
+      "missing_tracking": 3,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Missing tracking numbers in system"
+    ],
+    "expected_root_causes": [
+      "Data sync issue",
+      "Incomplete data transfer"
+    ]
+  },
+  {
+    "invoice_id": "missing_tracking_004",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 2343.67,
+    "expected_system_total": 1668.8000000000002,
+    "expected_discrepancies": {
+      "missing_tracking": 3,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Missing tracking numbers in system"
+    ],
+    "expected_root_causes": [
+      "Data sync issue",
+      "Incomplete data transfer"
+    ]
+  },
+  {
+    "invoice_id": "missing_tracking_005",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 1588.9300000000003,
+    "expected_system_total": 665.5900000000003,
+    "expected_discrepancies": {
+      "missing_tracking": 3,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Missing tracking numbers in system"
+    ],
+    "expected_root_causes": [
+      "Data sync issue",
+      "Incomplete data transfer"
+    ]
+  },
+  {
+    "invoice_id": "duplicate_entries_001",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 4436.270000000001,
+    "expected_system_total": 4839.380000000001,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 1,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Duplicate tracking entries"
+    ],
+    "expected_root_causes": [
+      "Data processing error",
+      "System sync issue"
+    ]
+  },
+  {
+    "invoice_id": "duplicate_entries_002",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 2013.8400000000004,
+    "expected_system_total": 2467.1200000000003,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 2,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Duplicate tracking entries"
+    ],
+    "expected_root_causes": [
+      "Data processing error",
+      "System sync issue"
+    ]
+  },
+  {
+    "invoice_id": "duplicate_entries_003",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 1775.3000000000002,
+    "expected_system_total": 2230.84,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 1,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Duplicate tracking entries"
+    ],
+    "expected_root_causes": [
+      "Data processing error",
+      "System sync issue"
+    ]
+  },
+  {
+    "invoice_id": "duplicate_entries_004",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 1403.95,
+    "expected_system_total": 1787.6399999999996,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 2,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Duplicate tracking entries"
+    ],
+    "expected_root_causes": [
+      "Data processing error",
+      "System sync issue"
+    ]
+  },
+  {
+    "invoice_id": "duplicate_entries_005",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 1969.25,
+    "expected_system_total": 2393.1299999999997,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 1,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Duplicate tracking entries"
+    ],
+    "expected_root_causes": [
+      "Data processing error",
+      "System sync issue"
+    ]
+  },
+  {
+    "invoice_id": "amount_mismatch_001",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 3374.1,
+    "expected_system_total": 3363.9301736146313,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 2,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Amount discrepancies"
+    ],
+    "expected_root_causes": [
+      "Pricing updates",
+      "Currency conversion errors"
+    ]
+  },
+  {
+    "invoice_id": "amount_mismatch_002",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 2501.36,
+    "expected_system_total": 2506.037857103269,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 2,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Amount discrepancies"
+    ],
+    "expected_root_causes": [
+      "Pricing updates",
+      "Currency conversion errors"
+    ]
+  },
+  {
+    "invoice_id": "amount_mismatch_003",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 2487.6099999999997,
+    "expected_system_total": 2432.482572725517,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 2,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Amount discrepancies"
+    ],
+    "expected_root_causes": [
+      "Pricing updates",
+      "Currency conversion errors"
+    ]
+  },
+  {
+    "invoice_id": "amount_mismatch_004",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 2089.25,
+    "expected_system_total": 2128.2990279391347,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 2,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Amount discrepancies"
+    ],
+    "expected_root_causes": [
+      "Pricing updates",
+      "Currency conversion errors"
+    ]
+  },
+  {
+    "invoice_id": "amount_mismatch_005",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 3150.41,
+    "expected_system_total": 3085.1889336219515,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 2,
+      "failed_invoicelines": 0
+    },
+    "expected_issues": [
+      "Amount discrepancies"
+    ],
+    "expected_root_causes": [
+      "Pricing updates",
+      "Currency conversion errors"
+    ]
+  },
+  {
+    "invoice_id": "failed_invoices_001",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 2280.07,
+    "expected_system_total": 2280.07,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 1
+    },
+    "expected_issues": [
+      "Failed invoice processing"
+    ],
+    "expected_root_causes": [
+      "Payment issues",
+      "Address validation failed"
+    ]
+  },
+  {
+    "invoice_id": "failed_invoices_002",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 3863.9500000000003,
+    "expected_system_total": 3863.9500000000003,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 1
+    },
+    "expected_issues": [
+      "Failed invoice processing"
+    ],
+    "expected_root_causes": [
+      "Payment issues",
+      "Address validation failed"
+    ]
+  },
+  {
+    "invoice_id": "failed_invoices_003",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 1383.98,
+    "expected_system_total": 1383.98,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 2
+    },
+    "expected_issues": [
+      "Failed invoice processing"
+    ],
+    "expected_root_causes": [
+      "Payment issues",
+      "Address validation failed"
+    ]
+  },
+  {
+    "invoice_id": "failed_invoices_004",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 3484.170000000001,
+    "expected_system_total": 3484.170000000001,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 2
+    },
+    "expected_issues": [
+      "Failed invoice processing"
+    ],
+    "expected_root_causes": [
+      "Payment issues",
+      "Address validation failed"
+    ]
+  },
+  {
+    "invoice_id": "failed_invoices_005",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 1686.4,
+    "expected_system_total": 1686.4,
+    "expected_discrepancies": {
+      "missing_tracking": 0,
+      "duplicate_tracking": 0,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 2
+    },
+    "expected_issues": [
+      "Failed invoice processing"
+    ],
+    "expected_root_causes": [
+      "Payment issues",
+      "Address validation failed"
+    ]
+  },
+  {
+    "invoice_id": "complex_scenario_001",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 2920.8300000000004,
+    "expected_system_total": 3142.8,
+    "expected_discrepancies": {
+      "missing_tracking": 1,
+      "duplicate_tracking": 1,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 1
+    },
+    "expected_issues": [
+      "Missing tracking",
+      "Duplicate entries",
+      "Failed processing"
+    ],
+    "expected_root_causes": [
+      "Data sync issues",
+      "System processing errors",
+      "Payment failures"
+    ]
+  },
+  {
+    "invoice_id": "complex_scenario_002",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 866.62,
+    "expected_system_total": 729.24,
+    "expected_discrepancies": {
+      "missing_tracking": 1,
+      "duplicate_tracking": 1,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 1
+    },
+    "expected_issues": [
+      "Missing tracking",
+      "Duplicate entries",
+      "Failed processing"
+    ],
+    "expected_root_causes": [
+      "Data sync issues",
+      "System processing errors",
+      "Payment failures"
+    ]
+  },
+  {
+    "invoice_id": "complex_scenario_003",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 2326.18,
+    "expected_system_total": 2008.8400000000001,
+    "expected_discrepancies": {
+      "missing_tracking": 1,
+      "duplicate_tracking": 1,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 1
+    },
+    "expected_issues": [
+      "Missing tracking",
+      "Duplicate entries",
+      "Failed processing"
+    ],
+    "expected_root_causes": [
+      "Data sync issues",
+      "System processing errors",
+      "Payment failures"
+    ]
+  },
+  {
+    "invoice_id": "complex_scenario_004",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 1436.44,
+    "expected_system_total": 1221.15,
+    "expected_discrepancies": {
+      "missing_tracking": 1,
+      "duplicate_tracking": 1,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 1
+    },
+    "expected_issues": [
+      "Missing tracking",
+      "Duplicate entries",
+      "Failed processing"
+    ],
+    "expected_root_causes": [
+      "Data sync issues",
+      "System processing errors",
+      "Payment failures"
+    ]
+  },
+  {
+    "invoice_id": "complex_scenario_005",
+    "expected_status": "MISMATCH",
+    "expected_excel_total": 2437.52,
+    "expected_system_total": 2182.17,
+    "expected_discrepancies": {
+      "missing_tracking": 1,
+      "duplicate_tracking": 1,
+      "mismatched_invoicelines": 0,
+      "failed_invoicelines": 1
+    },
+    "expected_issues": [
+      "Missing tracking",
+      "Duplicate entries",
+      "Failed processing"
+    ],
+    "expected_root_causes": [
+      "Data sync issues",
+      "System processing errors",
+      "Payment failures"
+    ]
+  }
+]

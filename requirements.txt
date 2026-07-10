@@ -12,3 +12,11 @@ supabase
 openai
 pdfplumber
 python-docx
+ragas
+langsmith
+datasets
+pytest
+openpyxl
+matplotlib
+seaborn
+langchain-ollama

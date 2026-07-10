@@ -1,0 +1,399 @@
+{
+  "evaluation_id": "batch_eval_20260706_112017",
+  "timestamp": "2026-07-06T11:20:17.914477",
+  "total_cases": 5,
+  "successful_cases": 5,
+  "failed_cases": 0,
+  "average_execution_time": 60.76803622245789,
+  "ragas_summary": null,
+  "custom_metrics_summary": {
+    "total_evaluations": 5,
+    "aggregated_scores": {
+      "financial_accuracy": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "discrepancy_detection": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "analysis_quality": {
+        "mean": 0.8487499999999999,
+        "min": 0.81875,
+        "max": 0.88125
+      },
+      "overall_pipeline": {
+        "mean": 0.5621875000000001,
+        "min": 0.5546875,
+        "max": 0.5703125
+      },
+      "status_accuracy": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "financial_tolerance_met": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "detailed_results": [
+    {
+      "test_case_id": "perfect_match_001",
+      "execution_time": 221.70519614219666,
+      "success": true,
+      "error_message": null,
+      "pipeline_result": {
+        "invoice_id": "perfect_match_001",
+        "status": "MISMATCH",
+        "summary": {
+          "excel_total": 2655.3900000000003,
+          "system_total": 0.0,
+          "difference": 2655.3900000000003
+        },
+        "issues": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "analysis": "Here's the structured JSON output for each issue:\n\n1. Missing tracking numbers:\n```\n{\n  \"issue_classification\": \"Missing\",\n  \"root_cause\": \"No tracking number available\",\n  \"recommended_fixes\": [\n    \"Verify that all billing events have been recorded with a valid tracking number\"\n  ]\n}\n```\n\n2. Duplicate tracking numbers:\n```\n{\n  \"issue_classification\": \"Duplicate\",\n  \"root_cause\": \"Vendor data has duplicate TrackingNumber and ChargeType combinations\",\n  \"recommended_fixes\": [\n    \"Review vendor data for duplicate entries and remove them to prevent further errors\"\n  ]\n}\n```\n\n3. Mismatched invoicelines:\n```\n{\n  \"issue_classification\": \"Mismatch\",\n  \"root_cause\": \"Mismatch found in InvoiceLineStatusMsg\",\n  \"recommended_fixes\": [\n    \"Verify ChargeAmount matches VendorInvoiceLine for same TrackingNumber and ChargeType\",\n    \"Review billing event data for errors or inconsistencies\"\n  ]\n}\n```\n\n4. Failed invoicelines:\n```\n{\n  \"issue_classification\": \"Failed\",\n  \"root_cause\": \"Reprocessing of cron jobs necessary due to missing invoice lines or failed invoice lines\",\n  \"recommended_fixes\": [\n    \"Re-run the cron job to generate invoice lines from billing events\",\n    \"Review and correct any errors in the cron job\"\n  ]\n}\n```\n\n5. InvoiceLineStatus alternates between APPROVED and REJECTED for the same InvoiceId:\n```\n{\n  \"issue_classification\": \"Inconsistent rules\",\n  \"root_cause\": \"Partial processing or inconsistent validation logic applied to the same InvoiceId\",\n  \"recommended_fixes\": [\n    \"Review and correct any inconsistencies in the validation logic\",\n    \"Re-run the invoice reconciliation process with corrected logic\"\n  ]\n}\n```\n\n6. No InvoiceLines generated for a set of successful BillingEvents:\n```\n{\n  \"issue_classification\": \"Incomplete\",\n  \"root_cause\": \"Invoice generation job likely failed silently or was not run successfully\",\n  \"recommended_fixes\": [\n    \"Re-run the invoice generation job to generate missing invoice lines\",\n    \"Review and correct any errors in the invoice generation logic\"\n  ]\n}\n```\n\n7. BillingEvent exists but Milestone record is missing:\n```\n{\n  \"issue_classification\": \"Invalid data\",\n  \"root_cause\": \"Cannot determine billability due to missing Milestone record\",\n  \"recommended_fixes\": [\n    \"Review and correct any errors in the billing event data or Milestone records\"\n  ]\n}\n```\n\n8. BillingEvent amounts do not match sum of InvoiceLine amounts for a TrackingNumber:\n```\n{\n  \"issue_classification\": \"Partial\",\n  \"root_cause\": \"Partial billing or missing lines likely\",\n  \"recommended_fixes\": [\n    \"Re-run the invoice reconciliation process to detect and correct any partial billing issues\"\n  ]\n}\n```\n\n9. InvoiceLineStatus is APPROVED but ChargeAmount differs from VendorInvoiceLine:\n```\n{\n  \"issue_classification\": \"Mismatch\",\n  \"root_cause\": \"ChargeAmount mismatch between BillingEvent and InvoiceLine\",\n  \"recommended_fixes\": [\n    \"Verify and correct any errors in the ChargeAmount or VendorInvoiceLine\"\n  ]\n}\n```\n\n10. A large number of InvoiceLines for the same InvoiceId are REJECTED:\n```\n{\n  \"issue_classification\": \"Systemic issue\",\n  \"root_cause\": \"Systemic validation logic error detected\",\n  \"recommended_fixes\": [\n    \"Review and correct any errors in the validation logic\"\n  ]\n}\n```\n\n11. Duplicate TrackingNumber and ChargeType combinations in VendorInvoiceLine:\n```\n{\n  \"issue_classification\": \"Duplicate\",\n  \"root_cause\": \"Vendor data has duplicate TrackingNumber and ChargeType combinations\",\n  \"recommended_fixes\": [\n    \"Review vendor data for duplicate entries and remove them to prevent further errors\"\n  ]\n}\n```\n\n12. InvoiceLineStatus alternates between APPROVED and REJECTED for the same InvoiceId (second instance):\n```\n{\n  \"issue_classification\": \"Inconsistent rules\",\n  \"root_cause\": \"Partial processing or inconsistent validation logic applied to the same InvoiceId\",\n  \"recommended_fixes\": [\n    \"Review and correct any inconsistencies in the validation logic\",\n    \"Re-run the invoice reconciliation process with corrected logic\"\n  ]\n}\n```\n\n13. If Milestone.isBillable is false, then billing rules have been violated:\n```\n{\n  \"issue_classification\": \"Invalid data\",\n  \"root_cause\": \"Billing rules have been violated due to incorrect Milestone.isBillable value\",\n  \"recommended_fixes\": [\n    \"Review and correct any errors in the billing event data or Milestone records\"\n  ]\n}\n```\n\n14. If Milestone.isBillable is true but no InvoiceLine exists, then billing was skipped or failed:\n```\n{\n  \"issue_classification\": \"Invalid data\",\n  \"root_cause\": \"Billing rules have been violated due to incorrect Milestone.isBillable value\",\n  \"recommended_fixes\": [\n    \"Review and correct any errors in the billing event data or Milestone records\"\n  ]\n}\n```\n\n15. Sum of InvoiceLine amounts does not match Invoice.TotalAmount:\n```\n{\n  \"issue_classification\": \"Aggregation error\",\n  \"root_cause\": \"Invoice aggregation is incorrect\",\n  \"recommended_fixes\": [\n    \"Re-run the invoice reconciliation process to detect and correct any aggregation errors\"\n  ]\n}\n```\n\n16. Sum of BillingEvent amounts does not match sum of InvoiceLine amounts for a TrackingNumber:\n```\n{\n  \"issue_classification\": \"Partial\",\n  \"root_cause\": \"Partial billing or missing lines likely\",\n  \"recommended_fixes\": [\n    \"Re-run the invoice reconciliation process to detect and correct any partial billing issues\"\n  ]\n}\n```\n\n17. If BillingEventStatus is FAILED, then no valid InvoiceLine for that TrackingNumber:\n```\n{\n  \"issue_classification\": \"Invalid data\",\n  \"root_cause\": \"Failed to determine billability due to failed BillingEventStatus\",\n  \"recommended_fixes\": [\n    \"Review and correct any errors in the billing event data or Milestone records\"\n  ]\n}\n```"
+      },
+      "ragas_scores": null,
+      "custom_metrics": {
+        "summary": {
+          "total_evaluations": 1,
+          "average_scores": {
+            "financial_accuracy": 0.0,
+            "discrepancy_detection": 1.0,
+            "analysis_quality": 0.81875,
+            "overall_pipeline": 0.5546875,
+            "status_accuracy": 0.0
+          },
+          "financial_tolerance_met": 0.0
+        },
+        "detailed_breakdown": {
+          "precision_recall": {
+            "avg_precision": 1.0,
+            "avg_recall": 1.0,
+            "avg_f1": 1.0
+          },
+          "analysis_components": {
+            "json_compliance": 0.5249999999999999,
+            "structure_completeness": 0.75,
+            "root_cause_accuracy": 1.0,
+            "recommendation_relevance": 1.0
+          }
+        },
+        "performance_distribution": {
+          "high_performers": 0,
+          "medium_performers": 0,
+          "low_performers": 1
+        }
+      },
+      "timestamp": "2026-07-06T11:16:53.745094",
+      "ground_truth": {
+        "invoice_id": "perfect_match_001",
+        "expected_status": "MATCH",
+        "expected_excel_total": 2655.3900000000003,
+        "expected_system_total": 2655.3900000000003,
+        "expected_discrepancies": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "expected_issues": [],
+        "expected_root_causes": []
+      }
+    },
+    {
+      "test_case_id": "perfect_match_002",
+      "execution_time": 31.073092460632324,
+      "success": true,
+      "error_message": null,
+      "pipeline_result": {
+        "invoice_id": "perfect_match_002",
+        "status": "MISMATCH",
+        "summary": {
+          "excel_total": 2635.5,
+          "system_total": 0.0,
+          "difference": 2635.5
+        },
+        "issues": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "analysis": "Here's the JSON output:\n\n```json\n{\n  \"Missing tracking numbers\": {\n    \"classification\": \"Error\",\n    \"root cause\": \"No valid Billable Milestone record for at least one TrackingNumber exists\",\n    \"recommended fixes\": [\n      \"Check for duplicate TrackingNumbers in VendorInvoiceLine data and resolve any duplication issues.\",\n      \"Verify that all required Billable Milestone records are present and up-to-date.\"\n    ]\n  },\n  \"Duplicate tracking numbers\": {\n    \"classification\": \"Warning\",\n    \"root cause\": \"Vendor data contains duplicate TrackingNumber and ChargeType combinations\",\n    \"recommended fixes\": [\n      \"Run a data quality check to identify and resolve any duplicate data points.\",\n      \"Consider implementing data validation rules to prevent future duplicates.\"\n    ]\n  },\n  \"Mismatched invoicelines\": {\n    \"classification\": \"Error\",\n    \"root cause\": \"Mismatch found: ChargeAmount differs between BillingEvent and InvoiceLine for TrackingNumber XXXX.\",\n    \"recommended fixes\": [\n      \"Verify that the ChargeAmount is correct in both the BillingEvent and InvoiceLine data.\",\n      \"Investigate why the ChargeAmount differs between the two sources.\"\n    ]\n  },\n  \"Failed invoicelines\": {\n    \"classification\": \"Error\",\n    \"root cause\": \"Failed invoice generation job for at least one set of successful BillingEvents resulted in no generated InvoiceLines.\",\n    \"recommended fixes\": [\n      \"Reprocess the cron jobs which generate invoice lines from billing events to ensure correct output.\"\n    ]\n  }\n}\n```\n\nOr as an expanded version with additional details:\n\n```json\n{\n  \"Missing tracking numbers\": {\n    \"classification\": \"Error\",\n    \"root cause\": \"No valid Billable Milestone record for at least one TrackingNumber exists.\",\n    \"recommended fixes\": [\n      {\n        \"id\": 1,\n        \"description\": \"Check for duplicate TrackingNumbers in VendorInvoiceLine data and resolve any duplication issues.\"\n      },\n      {\n        \"id\": 2,\n        \"description\": \"Verify that all required Billable Milestone records are present and up-to-date.\"\n      }\n    ],\n    \"additional information\": \"Missing tracking numbers indicate a potential issue with the billing or invoice generation process. Review the data to ensure that all required Billable Milestone records are present and correctly populated.\"\n  },\n  \"Duplicate tracking numbers\": {\n    \"classification\": \"Warning\",\n    \"root cause\": \"Vendor data contains duplicate TrackingNumber and ChargeType combinations.\",\n    \"recommended fixes\": [\n      {\n        \"id\": 1,\n        \"description\": \"Run a data quality check to identify and resolve any duplicate data points.\"\n      },\n      {\n        \"id\": 2,\n        \"description\": \"Consider implementing data validation rules to prevent future duplicates.\"\n      }\n    ],\n    \"additional information\": \"Duplicate tracking numbers may indicate a data quality issue. Review the data and implement necessary changes to prevent further occurrences.\"\n  },\n  \"Mismatched invoicelines\": {\n    \"classification\": \"Error\",\n    \"root cause\": \"Mismatch found: ChargeAmount differs between BillingEvent and InvoiceLine for TrackingNumber XXXX.\",\n    \"recommended fixes\": [\n      {\n        \"id\": 1,\n        \"description\": \"Verify that the ChargeAmount is correct in both the BillingEvent and InvoiceLine data.\"\n      },\n      {\n        \"id\": 2,\n        \"description\": \"Investigate why the ChargeAmount differs between the two sources.\"\n      }\n    ],\n    \"additional information\": \"Mismatched invoicelines indicate a potential issue with the billing or invoice generation process. Review the data to ensure that the ChargeAmount is correct and investigate any discrepancies.\"\n  },\n  \"Failed invoicelines\": {\n    \"classification\": \"Error\",\n    \"root cause\": \"Failed invoice generation job for at least one set of successful BillingEvents resulted in no generated InvoiceLines.\",\n    \"recommended fixes\": [\n      {\n        \"id\": 1,\n        \"description\": \"Reprocess the cron jobs which generate invoice lines from billing events to ensure correct output.\"\n      }\n    ],\n    \"additional information\": \"Failed invoicelines indicate a potential issue with the billing or invoice generation process. Reprocess the relevant cron jobs to ensure that InvoiceLines are generated correctly.\"\n  }\n}\n```\n\nThis structured JSON provides detailed information about each error, including:\n\n1. Classification: The severity of the issue (Error, Warning).\n2. Root cause: The underlying reason for the issue.\n3. Recommended fixes: A list of steps that can be taken to resolve the issue.\n4. Additional information: Any additional context or notes about the issue.\n\nThis should help in identifying and resolving the issues more efficiently."
+      },
+      "ragas_scores": null,
+      "custom_metrics": {
+        "summary": {
+          "total_evaluations": 1,
+          "average_scores": {
+            "financial_accuracy": 0.0,
+            "discrepancy_detection": 1.0,
+            "analysis_quality": 0.8625,
+            "overall_pipeline": 0.565625,
+            "status_accuracy": 0.0
+          },
+          "financial_tolerance_met": 0.0
+        },
+        "detailed_breakdown": {
+          "precision_recall": {
+            "avg_precision": 1.0,
+            "avg_recall": 1.0,
+            "avg_f1": 1.0
+          },
+          "analysis_components": {
+            "json_compliance": 0.7,
+            "structure_completeness": 0.75,
+            "root_cause_accuracy": 1.0,
+            "recommendation_relevance": 1.0
+          }
+        },
+        "performance_distribution": {
+          "high_performers": 0,
+          "medium_performers": 0,
+          "low_performers": 1
+        }
+      },
+      "timestamp": "2026-07-06T11:19:12.678702",
+      "ground_truth": {
+        "invoice_id": "perfect_match_002",
+        "expected_status": "MATCH",
+        "expected_excel_total": 2635.5,
+        "expected_system_total": 2635.5,
+        "expected_discrepancies": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "expected_issues": [],
+        "expected_root_causes": []
+      }
+    },
+    {
+      "test_case_id": "perfect_match_003",
+      "execution_time": 14.022902965545654,
+      "success": true,
+      "error_message": null,
+      "pipeline_result": {
+        "invoice_id": "perfect_match_003",
+        "status": "MISMATCH",
+        "summary": {
+          "excel_total": 2176.65,
+          "system_total": 0.0,
+          "difference": 2176.65
+        },
+        "issues": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "analysis": "Here's the structured JSON output for each category:\n\n**Missing tracking numbers**\n```json\n{\n  \"issue_classification\": \"High\",\n  \"root_cause\": \"No valid Billable Milestone record found for missing Tracking Numbers\",\n  \"recommended_fixes\": [\n    \"Re-process cron jobs which generate invoice lines from billing events\"\n  ]\n}\n```\n\n**Duplicate tracking numbers**\n```json\n{\n  \"issue_classification\": \"Critical\",\n  \"root_cause\": \"Vendor data likely has duplication issues with duplicate TrackingNumber and ChargeType combinations\",\n  \"recommended_fixes\": [\n    \"Review and clean vendor data for duplicate entries\"\n  ]\n}\n```\n\n**Mismatched invoicelines**\n```json\n{\n  \"issue_classification\": \"Moderate\",\n  \"root_cause\": \"Rating may have failed due to Mismatch found in InvoiceLineStatusMsg. High chance of BillingEvent record with Error Occured.\",\n  \"recommended_fixes\": [\n    \"Check the rating and reprocess cron jobs which generate invoice lines from billing events\"\n  ]\n}\n```\n\n**Failed invoicelines**\n```json\n{\n  \"issue_classification\": \"Moderate\",\n  \"root_cause\": \"No valid Billable Milestone record found for failed InvoiceLines or missing invoice lines.\",\n  \"recommended_fixes\": [\n    \"Re-process cron jobs which generate invoice lines from billing events\"\n  ]\n}\n```\n\nPlease let me know if you want any further modifications to this JSON."
+      },
+      "ragas_scores": null,
+      "custom_metrics": {
+        "summary": {
+          "total_evaluations": 1,
+          "average_scores": {
+            "financial_accuracy": 0.0,
+            "discrepancy_detection": 1.0,
+            "analysis_quality": 0.88125,
+            "overall_pipeline": 0.5703125,
+            "status_accuracy": 0.0
+          },
+          "financial_tolerance_met": 0.0
+        },
+        "detailed_breakdown": {
+          "precision_recall": {
+            "avg_precision": 1.0,
+            "avg_recall": 1.0,
+            "avg_f1": 1.0
+          },
+          "analysis_components": {
+            "json_compliance": 0.5249999999999999,
+            "structure_completeness": 1.0,
+            "root_cause_accuracy": 1.0,
+            "recommendation_relevance": 1.0
+          }
+        },
+        "performance_distribution": {
+          "high_performers": 0,
+          "medium_performers": 0,
+          "low_performers": 1
+        }
+      },
+      "timestamp": "2026-07-06T11:19:27.044973",
+      "ground_truth": {
+        "invoice_id": "perfect_match_003",
+        "expected_status": "MATCH",
+        "expected_excel_total": 2176.65,
+        "expected_system_total": 2176.65,
+        "expected_discrepancies": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "expected_issues": [],
+        "expected_root_causes": []
+      }
+    },
+    {
+      "test_case_id": "perfect_match_004",
+      "execution_time": 19.376460552215576,
+      "success": true,
+      "error_message": null,
+      "pipeline_result": {
+        "invoice_id": "perfect_match_004",
+        "status": "MISMATCH",
+        "summary": {
+          "excel_total": 1899.4499999999998,
+          "system_total": 0.0,
+          "difference": 1899.4499999999998
+        },
+        "issues": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "analysis": "Here's the structured JSON output:\n\n```json\n[\n  {\n    \"issueClassification\": \"Invoice Line Mismatch\",\n    \"rootCause\": \"ChargeAmount differs between BillingEvent and InvoiceLine for the same TrackingNumber and ChargeType, or alternate InvoiceLineStatus status.\",\n    \"recommendedFixes\": [\n      \"Review charge amounts for each tracking number and invoice line to ensure accuracy.\"\n    ]\n  },\n  {\n    \"issueClassification\": \"Duplicate Tracking Number\",\n    \"rootCause\": \"Vendor data likely has duplication issues with duplicate tracking numbers and charge types.\",\n    \"recommendedFixes\": [\n      \"Verify vendor data for duplicate entries and remove duplicates if necessary.\"\n    ]\n  },\n  {\n    \"issueClassification\": \"Partial Billing\",\n    \"rootCause\": \"BillingEvent amounts do not match sum of InvoiceLine amounts for a TrackingNumber, or InvoiceLineStatus alternates between APPROVED and REJECTED for the same InvoiceId.\",\n    \"recommendedFixes\": [\n      \"Review billing events and invoice lines to ensure accurate totals and consistent processing rules.\"\n    ]\n  },\n  {\n    \"issueClassification\": \"Failed Invoicing\",\n    \"rootCause\": \"Large number of Failed InvoiceLines or missing invoice lines, reprocess cron jobs which generate invoice lines from billing events.\",\n    \"recommendedFixes\": [\n      \"Re-run the invoicing job to regenerate missing invoice lines and resolve failed invoice processing.\"\n    ]\n  },\n  {\n    \"issueClassification\": \"Invalid Milestone Record\",\n    \"rootCause\": \"BillingEvent exists but Milestone record is missing, or Milestone.isBillable is false.\",\n    \"recommendedFixes\": [\n      \"Create a new milestone record for the missing tracking number and update the billing event accordingly.\"\n    ]\n  },\n  {\n    \"issueClassification\": \"Systemic Issue\",\n    \"rootCause\": \"Systemic issue in validation logic leading to repeated InvoiceLineStatusMsg errors with Mismatch found.\",\n    \"recommendedFixes\": [\n      \"Investigate and resolve the root cause of the systemic issue, potentially involving reworking validation rules or transforming logic.\"\n    ]\n  },\n  {\n    \"issueClassification\": \"Pipeline Sequencing Issue\",\n    \"rootCause\": \"Milestone.isBillable is true but no InvoiceLine exists, or Milestone.isBillable is false and an InvoiceLine exists.\",\n    \"recommendedFixes\": [\n      \"Review pipeline sequencing to ensure accurate billing rules application and rework if necessary.\"\n    ]\n  }\n]\n```\n\nThis JSON list outlines the different issues encountered during invoice reconciliation, along with their root causes and recommended fixes."
+      },
+      "ragas_scores": null,
+      "custom_metrics": {
+        "summary": {
+          "total_evaluations": 1,
+          "average_scores": {
+            "financial_accuracy": 0.0,
+            "discrepancy_detection": 1.0,
+            "analysis_quality": 0.8625,
+            "overall_pipeline": 0.565625,
+            "status_accuracy": 0.0
+          },
+          "financial_tolerance_met": 0.0
+        },
+        "detailed_breakdown": {
+          "precision_recall": {
+            "avg_precision": 1.0,
+            "avg_recall": 1.0,
+            "avg_f1": 1.0
+          },
+          "analysis_components": {
+            "json_compliance": 0.7,
+            "structure_completeness": 0.75,
+            "root_cause_accuracy": 1.0,
+            "recommendation_relevance": 1.0
+          }
+        },
+        "performance_distribution": {
+          "high_performers": 0,
+          "medium_performers": 0,
+          "low_performers": 1
+        }
+      },
+      "timestamp": "2026-07-06T11:19:46.740812",
+      "ground_truth": {
+        "invoice_id": "perfect_match_004",
+        "expected_status": "MATCH",
+        "expected_excel_total": 1899.4499999999996,
+        "expected_system_total": 1899.4499999999996,
+        "expected_discrepancies": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "expected_issues": [],
+        "expected_root_causes": []
+      }
+    },
+    {
+      "test_case_id": "perfect_match_005",
+      "execution_time": 17.66252899169922,
+      "success": true,
+      "error_message": null,
+      "pipeline_result": {
+        "invoice_id": "perfect_match_005",
+        "status": "MISMATCH",
+        "summary": {
+          "excel_total": 2684.13,
+          "system_total": 0.0,
+          "difference": 2684.13
+        },
+        "issues": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "analysis": "Here is the structured JSON output:\n\n```\n{\n  \"Missing tracking numbers\": [\n    {\n      \"issue_classification\": \"InvoiceLine Generation Failure\",\n      \"root_cause\": \"No valid Billable Milestone record found for some BillingEvents with Error Occured\",\n      \"recommended_fixes\": [\n        \"Investigate and fix the issue with BillingEvent data\",\n        \"Reprocess cron jobs which generate invoice lines from billing events\"\n      ]\n    }\n  ],\n  \"Duplicate tracking numbers\": [\n    {\n      \"issue_classification\": \"Data Integrity Issue\",\n      \"root_cause\": \"Vendor data likely has duplication issues\",\n      \"recommended_fixes\": [\n        \"Investigate and resolve the duplicate data issue in vendor data\",\n        \"Consider implementing data deduplication or validation rules\"\n      ]\n    }\n  ],\n  \"Mismatched invoicelines\": [\n    {\n      \"issue_classification\": \"Reconciliation Mismatch\",\n      \"root_cause\": \"ChargeAmount differs between BillingEvent and InvoiceLine for the same TrackingNumber and ChargeType\",\n      \"recommended_fixes\": [\n        \"Verify the accuracy of BillingEvent and InvoiceLine data\",\n        \"Consider implementing data validation or quality checks to prevent such mismatches\"\n      ]\n    }\n  ],\n  \"Failed invoicelines\": [\n    {\n      \"issue_classification\": \"Invoice Line Generation Failure\",\n      \"root_cause\": \"Invoice generation job likely failed silently due to no InvoiceLines generated for some BillingEvents\",\n      \"recommended_fixes\": [\n        \"Investigate and fix the issue with invoice line data generation from billing events\",\n        \"Consider implementing monitoring or logging to detect such failures\"\n      ]\n    }\n  ]\n}\n```\n\nNote that I've used a consistent format for each issue, including:\n\n* `issue_classification`: A brief description of the issue (e.g. \"InvoiceLine Generation Failure\")\n* `root_cause`: The underlying reason for the issue (e.g. \"No valid Billable Milestone record found for some BillingEvents with Error Occured\")\n* `recommended_fixes`: A list of recommended steps to resolve the issue, including investigation and potential fixes.\n\nThis structure should provide a clear overview of each issue and the necessary actions to take to address them."
+      },
+      "ragas_scores": null,
+      "custom_metrics": {
+        "summary": {
+          "total_evaluations": 1,
+          "average_scores": {
+            "financial_accuracy": 0.0,
+            "discrepancy_detection": 1.0,
+            "analysis_quality": 0.81875,
+            "overall_pipeline": 0.5546875,
+            "status_accuracy": 0.0
+          },
+          "financial_tolerance_met": 0.0
+        },
+        "detailed_breakdown": {
+          "precision_recall": {
+            "avg_precision": 1.0,
+            "avg_recall": 1.0,
+            "avg_f1": 1.0
+          },
+          "analysis_components": {
+            "json_compliance": 0.5249999999999999,
+            "structure_completeness": 0.75,
+            "root_cause_accuracy": 1.0,
+            "recommendation_relevance": 1.0
+          }
+        },
+        "performance_distribution": {
+          "high_performers": 0,
+          "medium_performers": 0,
+          "low_performers": 1
+        }
+      },
+      "timestamp": "2026-07-06T11:20:04.730132",
+      "ground_truth": {
+        "invoice_id": "perfect_match_005",
+        "expected_status": "MATCH",
+        "expected_excel_total": 2684.13,
+        "expected_system_total": 2684.13,
+        "expected_discrepancies": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "expected_issues": [],
+        "expected_root_causes": []
+      }
+    }
+  ],
+  "evaluation_config": {
+    "enable_ragas": false,
+    "enable_custom_metrics": true,
+    "enable_tracing": true,
+    "financial_tolerance": 0.005,
+    "test_data_dir": "evaluation/data/test_cases",
+    "max_cases": 5
+  }
+}

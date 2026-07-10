@@ -1,0 +1,192 @@
+{
+  "evaluation_id": "batch_eval_20260706_110554",
+  "timestamp": "2026-07-06T11:05:57.060621",
+  "total_cases": 2,
+  "successful_cases": 2,
+  "failed_cases": 0,
+  "average_execution_time": 64.31669676303864,
+  "ragas_summary": null,
+  "custom_metrics_summary": {
+    "total_evaluations": 2,
+    "aggregated_scores": {
+      "financial_accuracy": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "discrepancy_detection": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "analysis_quality": {
+        "mean": 0.840625,
+        "min": 0.81875,
+        "max": 0.8625
+      },
+      "overall_pipeline": {
+        "mean": 0.56015625,
+        "min": 0.5546875,
+        "max": 0.565625
+      },
+      "status_accuracy": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "financial_tolerance_met": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "detailed_results": [
+    {
+      "test_case_id": "perfect_match_001",
+      "execution_time": 112.30417919158936,
+      "success": true,
+      "error_message": null,
+      "pipeline_result": {
+        "invoice_id": "perfect_match_001",
+        "status": "MISMATCH",
+        "summary": {
+          "excel_total": 2655.3900000000003,
+          "system_total": 0.0,
+          "difference": 2655.3900000000003
+        },
+        "issues": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "analysis": "Here's a Python code snippet that provides structured JSON output based on the rules provided:\n\n```python\nimport json\n\nclass InvoiceReconciliationEngine:\n    def __init__(self, missing_tracking_numbers, duplicate_tracking_numbers, \n                 mismatched_invoicelines, failed_invoicelines):\n        self.missing_tracking_numbers = missing_tracking_numbers\n        self.duplicate_tracking_numbers = duplicate_tracking_numbers\n        self.mismatched_invoicelines = mismatched_invoicelines\n        self.failed_invoicelines = failed_invoicelines\n\n    def get_issue_report(self):\n        issues = {\n            \"Missing tracking numbers\": {\n                \"issue_classification\": \"Error\",\n                \"root_cause\": f\"Missing tracking numbers: {self.missing_tracking_numbers}\",\n                \"recommended_fixes\": [\"Verify that all required tracking numbers are present and accurate.\"]\n            },\n            \"Duplicate tracking numbers\": {\n                \"issue_classification\": \"Warning\",\n                \"root_cause\": f\"Duplicate tracking numbers: {self.duplicate_tracking_numbers}\",\n                \"recommended_fixes\": [\"Investigate and resolve the duplication issues in vendor data.\"]\n            },\n            \"Mismatched invoicelines\": {\n                \"issue_classification\": \"Error\",\n                \"root_cause\": f\"Mismatched invoicelines: {self.mismatched_invoicelines}\",\n                \"recommended_fixes\": [\n                    \"Verify that all InvoiceLineStatusMsg values are correctly handled.\",\n                    \"Check for inconsistencies in invoice line data and billing event data.\"\n                ]\n            },\n            \"Failed invoicelines\": {\n                \"issue_classification\": \"Error\",\n                \"root_cause\": f\"Failed invoicelines: {self.failed_invoicelines}\",\n                \"recommended_fixes\": [\n                    \"Investigate the failed invoiceline records and resolve any issues.\",\n                    \"Reprocess cron jobs which generate invoice lines from billing events.\"\n                ]\n            }\n        }\n\n        # Additional rules\n        if self.mismatched_invoicelines:\n            issues[\"Mismatch found\"] = {\n                \"issue_classification\": \"Error\",\n                \"root_cause\": \"Mismatch found in InvoiceLineStatusMsg values.\",\n                \"recommended_fixes\": [\n                    \"Verify that ChargeAmount differs between BillingEvent and InvoiceLine for the same TrackingNumber and ChargeType.\"\n                ]\n            }\n\n        if self.failed_invoicelines:\n            issues[\"Inconsistent validation logic\"] = {\n                \"issue_classification\": \"Error\",\n                \"root_cause\": \"Failed InvoiceLines or missing invoice lines may indicate a systemic issue in validation logic.\",\n                \"recommended_fixes\": [\n                    \"Investigate the failed invoiceline records and resolve any issues.\",\n                    \"Reprocess cron jobs which generate invoice lines from billing events.\"\n                ]\n            }\n\n        if self.missing_tracking_numbers:\n            issues[\"Partial billing or missing lines\"] = {\n                \"issue_classification\": \"Error\",\n                \"root_cause\": \"BillingEvent amounts do not match sum of InvoiceLine amounts for a TrackingNumber.\",\n                \"recommended_fixes\": [\n                    \"Verify that all invoice line data is accurate and complete.\",\n                    \"Reprocess cron jobs which generate invoice lines from billing events.\"\n                ]\n            }\n\n        return json.dumps(issues, indent=4)\n\n\nmissing_tracking_numbers = []\nduplicate_tracking_numbers = []\nmismatched_invoicelines = []\nfailed_invoicelines = []\n\nengine = InvoiceReconciliationEngine(missing_tracking_numbers, duplicate_tracking_numbers, \n                                    mismatched_invoicelines, failed_invoicelines)\n\nprint(engine.get_issue_report())\n```\n\nThis code will output a JSON object with the issue classification, root cause, and recommended fixes. The output can be used to guide further investigation and resolution of any issues found during invoice reconciliation."
+      },
+      "ragas_scores": null,
+      "custom_metrics": {
+        "summary": {
+          "total_evaluations": 1,
+          "average_scores": {
+            "financial_accuracy": 0.0,
+            "discrepancy_detection": 1.0,
+            "analysis_quality": 0.8625,
+            "overall_pipeline": 0.565625,
+            "status_accuracy": 0.0
+          },
+          "financial_tolerance_met": 0.0
+        },
+        "detailed_breakdown": {
+          "precision_recall": {
+            "avg_precision": 1.0,
+            "avg_recall": 1.0,
+            "avg_f1": 1.0
+          },
+          "analysis_components": {
+            "json_compliance": 0.7,
+            "structure_completeness": 0.75,
+            "root_cause_accuracy": 1.0,
+            "recommendation_relevance": 1.0
+          }
+        },
+        "performance_distribution": {
+          "high_performers": 0,
+          "medium_performers": 0,
+          "low_performers": 1
+        }
+      },
+      "timestamp": "2026-07-06T11:04:09.250281",
+      "ground_truth": {
+        "invoice_id": "perfect_match_001",
+        "expected_status": "MATCH",
+        "expected_excel_total": 2655.3900000000003,
+        "expected_system_total": 2655.3900000000003,
+        "expected_discrepancies": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "expected_issues": [],
+        "expected_root_causes": []
+      }
+    },
+    {
+      "test_case_id": "perfect_match_002",
+      "execution_time": 16.329214334487915,
+      "success": true,
+      "error_message": null,
+      "pipeline_result": {
+        "invoice_id": "perfect_match_002",
+        "status": "MISMATCH",
+        "summary": {
+          "excel_total": 2635.5,
+          "system_total": 0.0,
+          "difference": 2635.5
+        },
+        "issues": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "analysis": "Here's the structured JSON response:\n\n\n```\n{\n  \"Missing tracking numbers\": {\n    \"issue_classification\": \"Duplicate Tracking Numbers\",\n    \"root_cause\": \"Vendor data likely has duplication issues. Check for duplicate TrackingNumber and ChargeType combinations in VendorInvoiceLine.\",\n    \"recommended_fixes\": [\n      \"Remove duplicate TrackingNumbers from VendorInvoiceLine.\",\n      \"Verify that VendorInvoiceLine is correctly populated with unique TrackingNumber and ChargeType combinations.\"\n    ]\n  },\n  \"Duplicate tracking numbers\": {\n    \"issue_classification\": \"Invalid Data\",\n    \"root_cause\": \"Vendor data likely has duplication issues. Check for duplicate TrackingNumber and ChargeType combinations in VendorInvoiceLine.\",\n    \"recommended_fixes\": [\n      \"Remove duplicate TrackingNumbers from VendorInvoiceLine.\",\n      \"Verify that VendorInvoiceLine is correctly populated with unique TrackingNumber and ChargeType combinations.\"\n    ]\n  },\n  \"Mismatched invoicelines\": {\n    \"issue_classification\": \"Invalid Data\",\n    \"root_cause\": \"Check for BillingEvent amounts not matching sum of InvoiceLine amounts for a TrackingNumber, indicating partial billing or missing lines.\",\n    \"recommended_fixes\": [\n      \"Reprocess cron jobs which generate invoice lines from billing events to ensure accurate invoicing.\",\n      \"Verify that InvoiceLine amounts are correctly calculated and matched with BillingEvent amounts.\"\n    ]\n  },\n  \"Failed invoicelines\": {\n    \"issue_classification\": \"Systematic Issue\",\n    \"root_cause\": \"Invoice generation job failed silently, likely due to systemic issues in validation logic or downstream processing.\",\n    \"recommended_fixes\": [\n      \"Reprocess cron jobs which generate invoice lines from billing events to ensure accurate invoicing.\",\n      \"Investigate and address potential systemic issues in validation logic or downstream processing.\"\n    ]\n  },\n}\n```"
+      },
+      "ragas_scores": null,
+      "custom_metrics": {
+        "summary": {
+          "total_evaluations": 1,
+          "average_scores": {
+            "financial_accuracy": 0.0,
+            "discrepancy_detection": 1.0,
+            "analysis_quality": 0.81875,
+            "overall_pipeline": 0.5546875,
+            "status_accuracy": 0.0
+          },
+          "financial_tolerance_met": 0.0
+        },
+        "detailed_breakdown": {
+          "precision_recall": {
+            "avg_precision": 1.0,
+            "avg_recall": 1.0,
+            "avg_f1": 1.0
+          },
+          "analysis_components": {
+            "json_compliance": 0.5249999999999999,
+            "structure_completeness": 0.75,
+            "root_cause_accuracy": 1.0,
+            "recommendation_relevance": 1.0
+          }
+        },
+        "performance_distribution": {
+          "high_performers": 0,
+          "medium_performers": 0,
+          "low_performers": 1
+        }
+      },
+      "timestamp": "2026-07-06T11:04:40.791294",
+      "ground_truth": {
+        "invoice_id": "perfect_match_002",
+        "expected_status": "MATCH",
+        "expected_excel_total": 2635.5,
+        "expected_system_total": 2635.5,
+        "expected_discrepancies": {
+          "missing_tracking": 0,
+          "duplicate_tracking": 0,
+          "mismatched_invoicelines": 0,
+          "failed_invoicelines": 0
+        },
+        "expected_issues": [],
+        "expected_root_causes": []
+      }
+    }
+  ],
+  "evaluation_config": {
+    "enable_ragas": false,
+    "enable_custom_metrics": true,
+    "enable_tracing": false,
+    "financial_tolerance": 0.01,
+    "test_data_dir": "evaluation/data/test_cases",
+    "max_cases": 2
+  }
+}
