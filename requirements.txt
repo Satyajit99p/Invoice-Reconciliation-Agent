@@ -1,4 +1,7 @@
 chromadb
+rank-bm25
+scikit-learn
+numpy
 langchain-ollama
 langgraph
 mcp
@@ -10,6 +13,7 @@ requests
 sentence-transformers
 supabase
 openai
+tenacity
 pdfplumber
 python-docx
 ragas

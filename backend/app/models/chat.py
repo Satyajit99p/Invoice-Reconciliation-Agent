@@ -55,6 +55,7 @@ class SendMessageRequest(BaseModel):
     content: str = Field(..., min_length=1, max_length=10000)
     role: MessageRole = MessageRole.USER
     metadata: Optional[Dict[str, Any]] = None
+    use_hybrid_search: bool = False
 
 
 class UpdateSessionRequest(BaseModel):

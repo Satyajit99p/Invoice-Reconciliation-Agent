@@ -2,6 +2,7 @@ import os
 from typing import TypedDict, List, Dict, Any
 from itertools import chain
 from langchain_ollama import ChatOllama
+from agent.utils.retry import ollama_tenacity_retry
 from langgraph.graph import StateGraph, END
 import pandas as pd
 import psycopg2
@@ -55,8 +56,10 @@ class InvoiceState(TypedDict):
     # rules + llm output
     business_rules: List[str]
     analysis: Any
-    
+
     final_report: Dict[str, Any]
+
+    use_hybrid_search: bool
 
 
 @tracer.trace_langgraph_node("ingest_excel")
@@ -158,13 +161,21 @@ def retrieve_rules(state: InvoiceState):
     
     chroma_db = ChromaDB()
 
-    results = chroma_db.retrieve(
-    collection_name="invoice_reconciliation_rules",
-    query=[query] + status_messages,
-    n_results=5)
-    
-    retrieved_documents = list(chain.from_iterable(results["documents"]))
+    if state.get("use_hybrid_search", False):
+        results = chroma_db.hybrid_retrieve(
+            collection_name="invoice_reconciliation_rules",
+            query=[query] + status_messages,
+            n_results=5,
+            rrf_k=60,
+        )
+    else:
+        results = chroma_db.retrieve(
+            collection_name="invoice_reconciliation_rules",
+            query=[query] + status_messages,
+            n_results=5,
+        )
 
+    retrieved_documents = list(chain.from_iterable(results["documents"]))
     rules = "\n".join(retrieved_documents)
 
     return {
@@ -172,7 +183,8 @@ def retrieve_rules(state: InvoiceState):
         "business_rules": rules
     }
 
-@tracer.trace_llm_call("llama3.2")
+@tracer.trace_llm_call("llama3.2")   # outer: tracer sees one logical call
+@ollama_tenacity_retry                # inner: retries fire transparently beneath tracer
 def llm_analysis(state: InvoiceState):
 
     llm_localhost = ChatOllama(model="llama3.2", 

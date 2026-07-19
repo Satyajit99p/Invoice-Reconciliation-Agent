@@ -31,6 +31,7 @@ def get_reconciliation_service() -> ReconciliationService:
 async def run_reconciliation(
     invoice_id: str = Form(..., description="Invoice ID to reconcile against"),
     file: UploadFile = File(..., description="Excel file to reconcile"),
+    use_hybrid_search: bool = Form(False, description="Use hybrid BM25+TF-IDF+RRF retrieval"),
     service: ReconciliationService = Depends(get_reconciliation_service)
 ):
     """
@@ -90,7 +91,8 @@ async def run_reconciliation(
         result = await service.run_reconciliation(
             invoice_id=invoice_id.strip(),
             file_content=file_content,
-            filename=file.filename
+            filename=file.filename,
+            use_hybrid_search=use_hybrid_search,
         )
         
         logger.info(f"Reconciliation completed for {invoice_id}: success={result.success}")

@@ -1,4 +1,5 @@
 from itertools import chain
+import contextvars
 import os
 import psycopg2
 
@@ -12,9 +13,16 @@ from data.pgsql_queries import (
     MISMATCHED_PARCELS,
     FAILED_PARCELS
 )
-from service.chromadb_service import ChromaDB
+from data.chromadb_da import ChromaDB
 
 mcp = FastMCP("invoice-reconciliation")
+
+_use_hybrid_search: contextvars.ContextVar[bool] = contextvars.ContextVar(
+    "use_hybrid_search", default=False
+)
+
+def set_hybrid_search(value: bool) -> None:
+    _use_hybrid_search.set(value)
 
 @mcp.tool()
 def get_excel_total(file_path: str) -> dict:
@@ -274,20 +282,23 @@ def suggest_business_rules(
         "the following discrepancies"
     )
 
-    results = ChromaDB.retrieve(
-        collection_name="invoice_reconciliation_rules",
-        query=[query] + status_messages,
-        n_results=5
-    )
-
-    docs = list(
-        chain.from_iterable(
-            results["documents"]
+    chroma = ChromaDB()
+    if _use_hybrid_search.get():
+        results = chroma.hybrid_retrieve(
+            collection_name="invoice_reconciliation_rules",
+            query=[query] + status_messages,
+            n_results=5,
+            rrf_k=60,
         )
-    )
+    else:
+        results = chroma.retrieve(
+            collection_name="invoice_reconciliation_rules",
+            query=[query] + status_messages,
+            n_results=5,
+        )
 
     return {
-        "business_rules": docs
+        "business_rules": list(chain.from_iterable(results["documents"]))
     }
 
 if __name__ == "__main__":

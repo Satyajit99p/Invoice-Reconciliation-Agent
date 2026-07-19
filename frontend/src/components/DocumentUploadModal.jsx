@@ -65,8 +65,10 @@ const DocumentUploadModal = ({ isOpen, onClose, onSuccess }) => {
     setIsLoading(true);
     setUploadProgress(0);
 
+    const uploadStartTime = Date.now();
+
     try {
-      console.log('Starting document upload:', { 
+      console.log('Starting document upload:', {
         fileCount: selectedFiles.length,
         fileNames: selectedFiles.map(f => f.name)
       });
@@ -77,7 +79,7 @@ const DocumentUploadModal = ({ isOpen, onClose, onSuccess }) => {
 
       if (response.data.success) {
         const results = response.data.results;
-        
+
         // Show success message
         if (results.failure_count === 0) {
           toast.success(`Successfully processed ${results.success_count} documents and created ${results.total_chunks_created} embeddings!`);
@@ -87,10 +89,10 @@ const DocumentUploadModal = ({ isOpen, onClose, onSuccess }) => {
             toast.error(`${results.failure_count} documents failed to process`);
           }
         }
-        
+
         // Call success callback with the results
         if (onSuccess) {
-          onSuccess(response.data.results);
+          onSuccess(response.data.results, Date.now() - uploadStartTime);
         }
         
         // Close modal and reset form

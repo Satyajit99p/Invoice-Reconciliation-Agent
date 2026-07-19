@@ -70,12 +70,13 @@ export const sessionAPI = {
 
 // Message API
 export const messageAPI = {
-  send: (sessionId, content, metadata = null) => 
-    api.post(`/chat/sessions/${sessionId}/messages`, { 
-      content, 
+  send: (sessionId, content, metadata = null, useHybridSearch = false) =>
+    api.post(`/chat/sessions/${sessionId}/messages`, {
+      content,
       role: 'user',
-      metadata 
-    }),
+      metadata,
+      use_hybrid_search: useHybridSearch,
+    }, { timeout: 120000 }),
   list: (sessionId, limit = 50, offset = 0) => 
     api.get(`/chat/sessions/${sessionId}/messages`, { 
       params: { limit, offset } 
@@ -140,16 +141,18 @@ export const modelAPI = {
 
 // Reconciliation API
 export const reconciliationAPI = {
-  run: (invoiceId, file, onProgress = null) => {
-    console.log('ReconciliationAPI: Starting reconciliation', { 
-      invoiceId, 
-      fileName: file.name, 
-      fileSize: file.size 
+  run: (invoiceId, file, onProgress = null, useHybridSearch = false) => {
+    console.log('ReconciliationAPI: Starting reconciliation', {
+      invoiceId,
+      fileName: file.name,
+      fileSize: file.size,
+      useHybridSearch,
     });
-    
+
     const formData = new FormData();
     formData.append('invoice_id', invoiceId);
     formData.append('file', file);
+    formData.append('use_hybrid_search', useHybridSearch);
     
     return api.post('/reconciliation/run', formData, {
       headers: {

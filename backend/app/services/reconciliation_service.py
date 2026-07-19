@@ -31,10 +31,11 @@ class ReconciliationService:
             raise
     
     async def run_reconciliation(
-        self, 
-        invoice_id: str, 
-        file_content: bytes, 
-        filename: str
+        self,
+        invoice_id: str,
+        file_content: bytes,
+        filename: str,
+        use_hybrid_search: bool = False,
     ) -> ReconcileResponse:
         """
         Execute full reconciliation pipeline.
@@ -71,7 +72,8 @@ class ReconciliationService:
                 None,
                 self._execute_graph,
                 invoice_id,
-                temp_file_path
+                temp_file_path,
+                use_hybrid_search,
             )
             
             # Process the result
@@ -131,7 +133,8 @@ class ReconciliationService:
             logger.error(f"Failed to create temporary file: {e}")
             raise
     
-    def _execute_graph(self, invoice_id: str, file_path: str) -> Dict[str, Any]:
+    def _execute_graph(self, invoice_id: str, file_path: str,
+                       use_hybrid_search: bool = False) -> Dict[str, Any]:
         """Execute the LangGraph synchronously in thread pool."""
         try:
             # Prepare initial state
@@ -147,6 +150,7 @@ class ReconciliationService:
                 "mismatched_invoicelines": [],
                 "failed_invoicelines": [],
                 "business_rules": [],
+                "use_hybrid_search": use_hybrid_search,
                 "analysis": None,
                 "final_report": {}
             }

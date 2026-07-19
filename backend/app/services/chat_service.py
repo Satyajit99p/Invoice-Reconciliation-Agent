@@ -13,6 +13,7 @@ from datetime import datetime
 
 from data.supabase_chat import chat_db
 from backend.app.core.config import settings
+from agent.mcp_server import set_hybrid_search
 from backend.app.core.websocket_manager import ConnectionManager
 from backend.app.models.chat import ProcessStep, ProcessStatus, ToolCall, ProcessStepInfo
 
@@ -54,8 +55,9 @@ class EnhancedChatService:
             logger.warning(f"⚠️ SemanticMatcher initialization failed: {e}")
             self.semantic_matcher = None
     
-    async def process_message(self, session_id: str, user_message: str, 
-                            metadata: Optional[Dict] = None) -> Dict[str, Any]:
+    async def process_message(self, session_id: str, user_message: str,
+                            metadata: Optional[Dict] = None,
+                            use_hybrid_search: bool = False) -> Dict[str, Any]:
         """
         Process a user message with enhanced features and real-time updates.
         
@@ -120,10 +122,13 @@ class EnhancedChatService:
             
             # Add conversation history
             conversation_history = chat_db.get_conversation_history(session_id)
-            
+
+            # Propagate hybrid search flag to mcp_server tools via ContextVar
+            set_hybrid_search(use_hybrid_search)
+
             # Execute chat agent with monitoring
             step_start = time.time()
-            
+
             response_content, agent_tool_calls = await self._execute_chat_agent(
                 session_id, user_message, conversation_history, 
                 filtered_tool_name, model_used
@@ -234,31 +239,46 @@ class EnhancedChatService:
         tool_calls = []
         
         try:
-            # Execute in thread pool to avoid blocking
+            # Execute in thread pool to avoid blocking.
+            # Capture the current contextvars context so ContextVar values set in the
+            # async scope (e.g. _use_hybrid_search) are visible inside the thread.
+            import contextvars
+            ctx = contextvars.copy_context()
             loop = asyncio.get_event_loop()
-            response_content = await loop.run_in_executor(
-                None, process_user_intent, user_message, filtered_tool_name
+            raw = await loop.run_in_executor(
+                None, ctx.run, process_user_intent, user_message, filtered_tool_name
             )
-            
-            # Note: The current chat_agent doesn't return tool call details
-            # We would need to modify it to get actual tool execution info
-            # For now, we'll infer from the filtered_tool_name
-            if filtered_tool_name:
+
+            # process_user_intent now returns (str, list[dict])
+            if isinstance(raw, tuple):
+                response_content, tool_call_data = raw
+            else:
+                response_content, tool_call_data = raw, []
+
+            if tool_call_data:
+                for tc in tool_call_data:
+                    tool_calls.append(ToolCall(
+                        name=tc["name"],
+                        arguments=tc.get("arguments", {}),
+                        result=tc.get("result"),
+                        execution_time=None
+                    ))
+                    await self.websocket_manager.send_tool_execution(
+                        session_id, tc["name"], "completed"
+                    )
+            elif filtered_tool_name:
+                # Fallback: semantic matcher predicted a tool but LLM didn't call it
                 tool_calls.append(ToolCall(
                     name=filtered_tool_name,
-                    arguments={},  # Would need agent modification to get actual args
+                    arguments={},
                     result={"inferred": True},
                     execution_time=None
                 ))
-                
-                await self.websocket_manager.send_tool_execution(
-                    session_id, filtered_tool_name, "completed"
-                )
-            
+
             await self._update_process_step(
                 session_id, ProcessStep.TOOL_EXECUTION, ProcessStatus.COMPLETED
             )
-            
+
             return response_content, tool_calls
             
         except Exception as e:

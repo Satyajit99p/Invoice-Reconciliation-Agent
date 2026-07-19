@@ -29,6 +29,9 @@ const ChatInterface = () => {
   const [processSteps, setProcessSteps] = useState([]);
   const [currentModel, setCurrentModel] = useState('llama3.2');
   const [processingTime, setProcessingTime] = useState(null);
+
+  // Search mode toggle
+  const [useHybridSearch, setUseHybridSearch] = useState(false);
   
   // Refs
   const messagesEndRef = useRef(null);
@@ -193,7 +196,7 @@ const ChatInterface = () => {
 
     try {
       // Send message to API
-      const response = await messageAPI.send(sessionId, messageContent);
+      const response = await messageAPI.send(sessionId, messageContent, null, useHybridSearch);
       
       // Remove local user message and add server response
       setMessages(prev => prev.filter(m => m.id !== userMessage.id));
@@ -271,7 +274,7 @@ const ChatInterface = () => {
     }
   };
 
-  const handleReconciliationSuccess = (report, invoiceId, fileName) => {
+  const handleReconciliationSuccess = (report, invoiceId, fileName, processingTimeMs) => {
     // Add reconciliation result as a system message
     const reconciliationMessage = {
       id: uuidv4(),
@@ -282,7 +285,8 @@ const ChatInterface = () => {
       metadata: {
         report,
         invoiceId,
-        fileName
+        fileName,
+        processingTimeMs
       }
     };
     
@@ -292,7 +296,7 @@ const ChatInterface = () => {
     toast.success(`Reconciliation completed for ${invoiceId}`);
   };
 
-  const handleDocumentUploadSuccess = (results) => {
+  const handleDocumentUploadSuccess = (results, processingTimeMs) => {
     // Add document upload result as a system message
     const documentMessage = {
       id: uuidv4(),
@@ -301,7 +305,8 @@ const ChatInterface = () => {
       timestamp: new Date(),
       type: 'document_upload',
       metadata: {
-        results
+        results,
+        processingTimeMs
       }
     };
     
@@ -397,7 +402,7 @@ The uploaded documents have been processed and their content has been converted 
   }
 
   return (
-    <div className="flex flex-col h-[calc(100vh-12rem)] max-w-4xl mx-auto">
+    <div className="flex flex-col h-[calc(100vh-7rem)] w-full">
       {/* Header with model selector and connection status */}
       <div className="flex items-center justify-between p-4 border-b border-gray-200 bg-white rounded-t-lg">
         <div className="flex items-center space-x-4">
@@ -434,7 +439,27 @@ The uploaded documents have been processed and their content has been converted 
             <FileText className="w-4 h-4" />
             <span>Add Documents</span>
           </button>
-          
+
+          {/* Search Mode Toggle */}
+          <div className="flex items-center space-x-2">
+            <span className="text-sm text-gray-600 whitespace-nowrap">
+              {useHybridSearch ? 'Hybrid (RRF)' : 'Normal Search'}
+            </span>
+            <button
+              role="switch"
+              aria-checked={useHybridSearch}
+              onClick={() => setUseHybridSearch(v => !v)}
+              className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none ${
+                useHybridSearch ? 'bg-indigo-600' : 'bg-gray-300'
+              }`}
+              title="Toggle Hybrid Search (BM25 + TF-IDF + RRF)"
+            >
+              <span className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                useHybridSearch ? 'translate-x-5' : 'translate-x-1'
+              }`} />
+            </button>
+          </div>
+
           <div className="flex items-center space-x-2">
             <div className={`w-2 h-2 rounded-full ${
               connectionStatus === 'connected' ? 'bg-success-400' :
@@ -526,6 +551,7 @@ The uploaded documents have been processed and their content has been converted 
         isOpen={showReconciliationModal}
         onClose={() => setShowReconciliationModal(false)}
         onSuccess={handleReconciliationSuccess}
+        useHybridSearch={useHybridSearch}
       />
       
       <DocumentUploadModal

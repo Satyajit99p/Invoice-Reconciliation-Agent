@@ -2,6 +2,7 @@ import os
 from typing import List, Dict, Optional, Any
 import os
 from openai import OpenAI
+from agent.utils.retry import retry_with_backoff, OPENAI_RETRYABLE
 
 
 class LLMClient:
@@ -66,13 +67,16 @@ class LLMClient:
         if not messages:
             raise ValueError("Messages list cannot be empty")
 
-        response = self.client.chat.completions.create(
-            model=model or self.default_model,
-            messages=messages,
-            tools=tools,
-            max_tokens=max_tokens,
-            **kwargs
-        )
+        def _invoke():
+            return self.client.chat.completions.create(
+                model=model or self.default_model,
+                messages=messages,
+                tools=tools,
+                max_tokens=max_tokens,
+                **kwargs
+            )
+
+        response = retry_with_backoff(_invoke, retryable_exceptions=OPENAI_RETRYABLE)
         return response
 
 

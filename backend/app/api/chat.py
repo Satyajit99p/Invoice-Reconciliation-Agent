@@ -136,9 +136,10 @@ async def send_message(
         
         # Process message asynchronously while returning immediately
         response = await chat_service.process_message(
-            session_id, 
-            request.content, 
-            request.metadata
+            session_id,
+            request.content,
+            request.metadata,
+            use_hybrid_search=request.use_hybrid_search,
         )
         
         return MessageResponse(**response)

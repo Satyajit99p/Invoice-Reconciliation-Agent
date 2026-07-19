@@ -310,9 +310,9 @@ class CustomMetricsEvaluator:
         
         # Calculate overall pipeline score (weighted average)
         weights = {
-            "financial": 0.4,  # Financial accuracy is most important
-            "detection": 0.35,  # Discrepancy detection is critical
-            "analysis": 0.25   # Analysis quality is supporting
+            "financial": 0.4,  
+            "detection": 0.35,  
+            "analysis": 0.25   
         }
         
         overall_score = (

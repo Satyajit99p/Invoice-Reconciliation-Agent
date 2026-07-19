@@ -5,7 +5,7 @@ import { X, Upload, FileSpreadsheet, Loader2, AlertCircle } from 'lucide-react';
 
 import { reconciliationAPI, handleAPIError } from '../services/api';
 
-const ReconciliationModal = ({ isOpen, onClose, onSuccess }) => {
+const ReconciliationModal = ({ isOpen, onClose, onSuccess, useHybridSearch = false }) => {
   const [invoiceId, setInvoiceId] = useState('');
   const [selectedFile, setSelectedFile] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -76,17 +76,18 @@ const ReconciliationModal = ({ isOpen, onClose, onSuccess }) => {
       const response = await reconciliationAPI.run(
         invoiceId.trim(),
         selectedFile,
-        setUploadProgress
+        setUploadProgress,
+        useHybridSearch
       );
 
       console.log('Reconciliation response:', response.data);
 
       if (response.data.success) {
         toast.success('Reconciliation completed successfully!');
-        
+
         // Call success callback with the report
         if (onSuccess) {
-          onSuccess(response.data.report, invoiceId.trim(), selectedFile.name);
+          onSuccess(response.data.report, invoiceId.trim(), selectedFile.name, response.data.processing_time_ms);
         }
         
         // Close modal and reset form

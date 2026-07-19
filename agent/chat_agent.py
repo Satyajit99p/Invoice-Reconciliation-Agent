@@ -1,6 +1,7 @@
 import json
 
 import ollama
+from agent.utils.retry import retry_with_backoff, OPENAI_RETRYABLE, OLLAMA_RETRYABLE
 from agent.tool_selector_model import SemanticMatcher
 from agent.models.model_apis import LLMClient
 from agent.models.response_handler import ResponseHandler
@@ -163,8 +164,11 @@ register_tool({
 def process_user_intent(user_query, filtered_tool_name=None):
     """
     user_query: The text from the user
-    filtered_tool_name: The tool your cosine similarity model picked. 
+    filtered_tool_name: The tool your cosine similarity model picked.
                          If provided, we only pass that specific tool to the model.
+
+    Returns a tuple (response_str, executed_calls) where executed_calls is a list of
+    {name, arguments, result} dicts for every tool that was actually invoked.
     """
     # 1. Determine which tools to send to the model
     if filtered_tool_name and filtered_tool_name in TOOL_REGISTRY:
@@ -194,23 +198,32 @@ def process_user_intent(user_query, filtered_tool_name=None):
             )
             normalized_response = ResponseHandler.handle_openai_response(raw_response)
     except Exception as e:
-        return f"Error processing response: {e}"
-    
+        return f"Error processing response: {e}", []
+
+    executed_calls = []
+
     # 3. Dynamic Execution Loop
     if normalized_response.has_tool_calls:
         for call in normalized_response.tool_calls:
             func_name = call['function']['name']
             func_args = call['function']['arguments']
-            
+
             if func_name in TOOL_REGISTRY:
                 print(f"Executing: {func_name} with arguments {func_args}")
-                
+
                 # Dynamic Execution via unpacking Python kwargs (**)
                 try:
                     tool_result = TOOL_REGISTRY[func_name](**func_args)
                 except TypeError as e:
-                    tool_result = f"Error executing tool: Missing or invalid arguments. Details: {e}"
-                
+                    tool_result = {"error": f"Missing or invalid arguments. Details: {e}"}
+
+                executed_calls.append({
+                    "name": func_name,
+                    "arguments": func_args,
+                    "result": tool_result if isinstance(tool_result, dict)
+                              else {"output": str(tool_result)},
+                })
+
                 tool_json = json.dumps(tool_result, indent=2)
 
                 # Get original message format from raw response
@@ -219,22 +232,28 @@ def process_user_intent(user_query, filtered_tool_name=None):
                 else:
                     response_message = [{'role': 'assistant', 'content': f"The tool {func_name} response was:" + tool_json},
                                         {'role': 'user','content': 'Please use this tool response to continue with the invoice reconciliation.'}]
-                
+
                 # 4. Generate final conversational response
-                # For now, use the active model for final response too
-                if active_model == "OLLAMA":
-                    final_response = ollama.chat(
-                        model='llama3.2',
-                        messages=messages + response_message
-                    )
-                    return final_response['message']['content']
-                else:
-                    final_response = llm_client.chat_completions(
-                        messages=messages + response_message,
-                    )
-                    return final_response.choices[0].message.content
-                
-    return normalized_response.content or "No response content available"
+                try:
+                    if active_model == "OLLAMA":
+                        final_response = retry_with_backoff(
+                            ollama.chat,
+                            retryable_exceptions=OLLAMA_RETRYABLE,
+                            model='llama3.2',
+                            messages=messages + response_message,
+                        )
+                        return final_response['message']['content'], executed_calls
+                    else:
+                        final_response = retry_with_backoff(
+                            llm_client.chat_completions,
+                            retryable_exceptions=OPENAI_RETRYABLE,
+                            messages=messages + response_message,
+                        )
+                        return final_response.choices[0].message.content, executed_calls
+                except Exception as e:
+                    return f"Error generating final response after retries: {e}", executed_calls
+
+    return normalized_response.content or "No response content available", []
 
 if __name__ == "__main__":
 
