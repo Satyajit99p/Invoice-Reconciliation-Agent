@@ -4,12 +4,17 @@ Provides structured responses, session management, and WebSocket updates.
 """
 
 import asyncio
+import os
 import time
 import logging
 import traceback
 import json
 from typing import Any, Dict, List, Optional, Tuple
 from datetime import datetime
+
+SUMMARY_TRIGGER_COUNT = 3
+RECENT_WINDOW = 1
+ARCHIVE_CONTAINER = "archived-chat-messages"
 
 from data.supabase_chat import chat_db
 from backend.app.core.config import settings
@@ -18,7 +23,6 @@ from backend.app.core.websocket_manager import ConnectionManager
 from backend.app.models.chat import ProcessStep, ProcessStatus, ToolCall, ProcessStepInfo
 
 logger = logging.getLogger(__name__)
-
 
 class EnhancedChatService:
     """Enhanced chat service with structured responses and real-time updates."""
@@ -168,6 +172,9 @@ class EnhancedChatService:
             assistant_message = chat_db.add_message(
                 session_id, "assistant", response_content, assistant_metadata
             )
+
+            # Archive old messages to blob and replace with summary if session is long
+            await self._maybe_archive_and_summarize(session_id, model_used)
             
             # Return structured response
             response_data = {
@@ -246,7 +253,7 @@ class EnhancedChatService:
             ctx = contextvars.copy_context()
             loop = asyncio.get_event_loop()
             raw = await loop.run_in_executor(
-                None, ctx.run, process_user_intent, user_message, filtered_tool_name
+                None, ctx.run, process_user_intent, user_message, filtered_tool_name, conversation_history
             )
 
             # process_user_intent now returns (str, list[dict])
@@ -287,7 +294,81 @@ class EnhancedChatService:
             )
             raise e
     
-    async def _update_process_step(self, session_id: str, step: ProcessStep, 
+    async def _maybe_archive_and_summarize(self, session_id: str, model_used: str):
+        """Archive old messages to Azure blob and replace with LLM summary when session grows long."""
+        try:
+            messages = chat_db.get_messages(session_id)
+            if len(messages) <= SUMMARY_TRIGGER_COUNT:
+                return
+
+            to_archive = messages[:-RECENT_WINDOW]
+
+            # 1. Upload archive blob
+            from data.azure_blob_da import AzureBlobDA
+            blob_da = AzureBlobDA()
+            timestamp = datetime.utcnow().strftime("%Y-%m-%dT%H-%M-%SZ")
+            blob_name = f"{session_id}/archive_{timestamp}.json.gz"
+            blob_da.upload_json_gz(ARCHIVE_CONTAINER, blob_name, {
+                "session_id": session_id,
+                "archived_at": timestamp,
+                "covers_message_count": len(to_archive),
+                "messages": to_archive,
+            })
+
+            # 2. Generate summary of archived messages
+            summary_text = await self._generate_summary(to_archive)
+
+            # 3. Delete archived rows from Supabase
+            chat_db.delete_messages_by_ids(session_id, [m["id"] for m in to_archive])
+
+            # 4. Insert compact summary row so LLM retains context
+            chat_db.add_message(session_id, "system", summary_text, metadata={
+                "is_summary": True,
+                "covers_turns": len(to_archive),
+                "archive_blob": blob_name,
+            })
+
+            logger.info(f"Archived {len(to_archive)} messages for session {session_id} → {blob_name}")
+        except Exception as e:
+            # Archiving is best-effort — never fail the main response
+            logger.error(f"Message archiving failed for session {session_id}: {e}")
+
+    async def _generate_summary(self, messages: List[Dict]) -> str:
+        """Ask the LLM to summarize a list of prior conversation messages."""
+        history_text = "\n".join(
+            f"{m['role'].upper()}: {m['content']}" for m in messages
+        )
+        prompt = (
+            "Summarize the following conversation in 3-4 sentences, capturing the "
+            "key topics, invoice identifiers, decisions, and any unresolved questions:\n\n"
+            + history_text
+        )
+        try:
+            active_model = os.getenv("ACTIVE_MODEL")
+            loop = asyncio.get_event_loop()
+
+            if active_model == "OLLAMA":
+                import ollama
+                def _call():
+                    return ollama.chat(
+                        model="llama3.2",
+                        messages=[{"role": "user", "content": prompt}],
+                    )["message"]["content"]
+            else:
+                from agent.models.model_apis import LLMClient
+                llm_client = LLMClient()
+                def _call():
+                    resp = llm_client.chat_completions(
+                        messages=[{"role": "user", "content": prompt}]
+                    )
+                    return resp.choices[0].message.content
+
+            return await loop.run_in_executor(None, _call)
+        except Exception as e:
+            logger.warning(f"Summary generation failed: {e}")
+            return f"[Summary of {len(messages)} prior messages — full history archived to blob storage]"
+
+    async def _update_process_step(self, session_id: str, step: ProcessStep,
                                   status: ProcessStatus, details: Optional[Dict] = None):
         """Update process step via WebSocket."""
         await self.websocket_manager.send_process_step(

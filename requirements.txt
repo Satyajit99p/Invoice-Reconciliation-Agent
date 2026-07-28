@@ -24,3 +24,4 @@ openpyxl
 matplotlib
 seaborn
 langchain-ollama
+azure-storage-blob

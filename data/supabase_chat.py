@@ -101,6 +101,13 @@ class SupabaseChatDB(SupabaseDB):
         """Delete all messages for a session."""
         response = self.client.table("chat_messages").delete().eq("session_id", session_id).execute()
         return True  # Delete operations don't return data
+
+    def delete_messages_by_ids(self, session_id: str, message_ids: List[str]) -> bool:
+        """Delete specific messages by their UUIDs (used during summary archiving)."""
+        if not message_ids:
+            return True
+        self.client.table("chat_messages").delete().eq("session_id", session_id).in_("id", message_ids).execute()
+        return True
     
     # File Management
     def add_session_file(self, session_id: str, filename: str, 

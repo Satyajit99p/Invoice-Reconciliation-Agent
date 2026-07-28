@@ -161,11 +161,12 @@ register_tool({
 })(suggest_business_rules)
 
 
-def process_user_intent(user_query, filtered_tool_name=None):
+def process_user_intent(user_query, filtered_tool_name=None, conversation_history=None):
     """
     user_query: The text from the user
     filtered_tool_name: The tool your cosine similarity model picked.
                          If provided, we only pass that specific tool to the model.
+    conversation_history: Prior turns from the session (list of {role, content} dicts).
 
     Returns a tuple (response_str, executed_calls) where executed_calls is a list of
     {name, arguments, result} dicts for every tool that was actually invoked.
@@ -178,8 +179,9 @@ def process_user_intent(user_query, filtered_tool_name=None):
         # Fallback: Let the model choose from all available tools
         available_tools = TOOL_SCHEMAS
 
-    # 2. Get model response and normalize it
-    messages = [{'role': 'user', 'content': user_query}]
+    # 2. Build messages: prepend history so the LLM has multi-turn context
+    history = [m for m in (conversation_history or []) if m.get("role") in ("user", "assistant", "system")]
+    messages = history + [{'role': 'user', 'content': user_query}]
     active_model = os.getenv("ACTIVE_MODEL")
 
     try:
