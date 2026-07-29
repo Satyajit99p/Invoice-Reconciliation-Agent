@@ -12,21 +12,21 @@ class SupabaseService:
                 if not tracking_number:
                     continue
 
-                billed_amount = row.get("ChargeAmount")
-
                 payload_rows.append(
                     {
                         "trackingnumber": tracking_number,
                         "invoicenumber": str(row.get("InvoiceNumber", "")).strip(),
                         "chargetype": str(row.get("ChargeType", "")).strip(),
-                        "chargeamount": billed_amount
+                        "chargeamount": row.get("ChargeAmount"),
+                        "vendorname": str(row.get("VendorName", "")).strip(),
                     }
                 )
 
             if not payload_rows:
                 return 0
-            
-            SupabaseDB.insert("vendor_invoice_line", payload_rows)
+
+            db = SupabaseDB()
+            db.insert("vendorinvoiceline", payload_rows)
 
         except Exception as e:
             print(f"Error processing rows: {e}")

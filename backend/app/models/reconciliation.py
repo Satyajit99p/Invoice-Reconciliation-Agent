@@ -30,6 +30,7 @@ class ReconciliationReport(BaseModel):
     summary: ReconcilationSummary = Field(..., description="Financial summary")
     issues: ReconciliationIssues = Field(..., description="Issue counts")
     analysis: str = Field(..., description="LLM analysis of discrepancies")
+    vendor_stats: List[Dict[str, Any]] = Field(default_factory=list, description="Per-vendor parcel count and charge amount")
 
 
 class ReconcileResponse(BaseModel):

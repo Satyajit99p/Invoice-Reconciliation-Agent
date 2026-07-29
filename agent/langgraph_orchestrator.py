@@ -41,18 +41,18 @@ except ImportError:
 class InvoiceState(TypedDict):
     invoice_id: str
     file_path: str
-    
+
     # computed
     excel_total: float
     system_total: float
     status: str  # MATCH / MISMATCH
-    
+
     # discrepancies
     missing_tracking: List[Dict[str, Any]]
     duplicate_tracking: List[Dict[str, Any]]
     mismatched_invoicelines: List[Dict[str, Any]]
     failed_invoicelines: List[Dict[str, Any]]
-    
+
     # rules + llm output
     business_rules: List[str]
     analysis: Any
@@ -60,16 +60,18 @@ class InvoiceState(TypedDict):
     final_report: Dict[str, Any]
 
     use_hybrid_search: bool
+    vendor_stats: List[Dict[str, Any]]
 
 
 @tracer.trace_langgraph_node("ingest_excel")
 def ingest_excel(state: InvoiceState):
 
-    total_amount = Utility.ingest_vendor_excel(state["file_path"])
+    total_amount, vendor_stats = Utility.ingest_vendor_excel(state["file_path"])
 
     return {
         **state,
-        "excel_total": float(total_amount)
+        "excel_total": float(total_amount),
+        "vendor_stats": vendor_stats,
     }
 
 @tracer.trace_langgraph_node("compute_totals")
@@ -233,7 +235,8 @@ def generate_report(state: InvoiceState):
                 "mismatched_invoicelines": len(state["mismatched_invoicelines"]),
                 "failed_invoicelines": len(state["failed_invoicelines"])
             },
-            "analysis": state["analysis"]
+            "analysis": state["analysis"],
+            "vendor_stats": state.get("vendor_stats", []),
         }
     }
 

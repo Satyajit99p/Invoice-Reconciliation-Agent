@@ -8,15 +8,26 @@ class Utility:
             df = pd.read_csv(file_path)
         else:
             df = pd.read_excel(file_path)
-        
-        #convert the dataframe into a list of dictionaries
-        records = df.to_dict(orient='records')
 
+        records = df.to_dict(orient='records')
         SupabaseService.save_vendorInvoiceLine(records)
 
         total = df["ChargeAmount"].fillna(0).sum()
 
-        return total
+        vendor_stats = []
+        if "VendorName" in df.columns:
+            grouped = (
+                df.groupby("VendorName")
+                .agg(
+                    parcel_count=("TrackingNumber", "nunique"),
+                    total_amount=("ChargeAmount", "sum"),
+                )
+                .reset_index()
+                .rename(columns={"VendorName": "vendor"})
+            )
+            vendor_stats = grouped.to_dict(orient="records")
+
+        return float(total), vendor_stats
     
     def select_tool(query: str) -> str:
         pass

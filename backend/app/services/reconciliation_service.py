@@ -152,7 +152,8 @@ class ReconciliationService:
                 "business_rules": [],
                 "use_hybrid_search": use_hybrid_search,
                 "analysis": None,
-                "final_report": {}
+                "final_report": {},
+                "vendor_stats": [],
             }
             
             logger.debug(f"Executing graph with state: invoice_id={invoice_id}, file_path={file_path}")
@@ -188,7 +189,8 @@ class ReconciliationService:
                 status=final_report["status"],
                 summary=summary,
                 issues=issues,
-                analysis=final_report["analysis"]
+                analysis=final_report["analysis"],
+                vendor_stats=final_report.get("vendor_stats", []),
             )
             
             return report
