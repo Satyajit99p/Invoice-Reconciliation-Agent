@@ -25,3 +25,4 @@ matplotlib
 seaborn
 langchain-ollama
 azure-storage-blob
+langchain-google-vertexai

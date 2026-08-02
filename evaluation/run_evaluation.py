@@ -44,24 +44,27 @@ def setup_evaluation():
     return True
 
 
-def run_evaluation(max_cases: Optional[int] = None, 
+def run_evaluation(max_cases: Optional[int] = None,
                   enable_ragas: bool = True,
                   enable_tracing: bool = True,
+                  enable_llm_judge: bool = True,
                   financial_tolerance: float = 0.01):
     """Run the complete evaluation pipeline."""
-    
+
     print(f"\n=== Running Batch Evaluation ===")
     print(f"Max cases: {max_cases or 'All'}")
     print(f"Ragas enabled: {enable_ragas}")
+    print(f"LLM Judge enabled: {enable_llm_judge}")
     print(f"Tracing enabled: {enable_tracing}")
     print(f"Financial tolerance: {financial_tolerance}")
     print()
-    
+
     # Initialize evaluator
     evaluator = BatchEvaluator(
         enable_ragas=enable_ragas,
         enable_custom_metrics=True,
         enable_tracing=enable_tracing,
+        enable_llm_judge=enable_llm_judge,
         financial_tolerance=financial_tolerance
     )
     
@@ -160,7 +163,13 @@ def main():
         action="store_true",
         help="Disable Ragas evaluation metrics"
     )
-    
+
+    parser.add_argument(
+        "--disable-llm-judge",
+        action="store_true",
+        help="Disable LLM-as-a-Judge evaluation"
+    )
+
     parser.add_argument(
         "--disable-tracing",
         action="store_true",
@@ -203,6 +212,7 @@ def main():
         max_cases=args.max_cases,
         enable_ragas=not args.disable_ragas,
         enable_tracing=not args.disable_tracing,
+        enable_llm_judge=not args.disable_llm_judge,
         financial_tolerance=args.tolerance
     )
     
@@ -235,16 +245,23 @@ def main():
         if "analysis_quality" in scores:
             analysis_score = scores["analysis_quality"]["mean"] * 100
             print(f"Analysis Quality: {analysis_score:.1f}%")
-    
+
+    if report.llm_judge_summary and "overall" in report.llm_judge_summary:
+        judge_score = report.llm_judge_summary["overall"]["mean"] * 5
+        print(f"LLM Judge Score: {judge_score:.2f}/5")
+        for crit, vals in report.llm_judge_summary.get("criteria", {}).items():
+            print(f"  {crit.title()}: {vals['mean']*5:.2f}/5")
+
     print(f"\nView detailed results: evaluation/reports/{report.evaluation_id}_report.html")
 
 sys.argv = [
-    'run_evaluation.py',  # Script name (argv[0])
-    '--max-cases', '5',   # Maximum number of test cases
-    '--tolerance', '0.005',  # Financial tolerance
-    # '--disable-ragas',    # Uncomment to disable Ragas
-    # '--disable-tracing',  # Uncomment to disable tracing
-    # '--skip-report',      # Uncomment to skip HTML report generation
+    'run_evaluation.py',      # Script name (argv[0])
+    '--max-cases', '10',       # Maximum number of test cases
+    '--tolerance', '0.005',   # Financial tolerance
+    '--disable-ragas',      # Uncomment to disable Ragas
+    # '--disable-llm-judge',  # Uncomment to disable LLM Judge
+    # '--disable-tracing',    # Uncomment to disable tracing
+    # '--skip-report',        # Uncomment to skip HTML report generation
     # '--report-only', 'some_evaluation_id'  # Only generate report for specific ID
 ]
 

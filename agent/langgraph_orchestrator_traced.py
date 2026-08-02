@@ -33,6 +33,9 @@ class InvoiceState(TypedDict):
     mismatched_invoicelines: List[Dict[str, Any]]
     failed_invoicelines: List[Dict[str, Any]]
     
+    # vendor stats from Excel ingestion
+    vendor_stats: List[Dict[str, Any]]
+
     # rules + llm output
     business_rules: List[str]
     analysis: Any
@@ -43,11 +46,12 @@ class InvoiceState(TypedDict):
 @tracer.trace_function("ingest_excel", tags=["langgraph", "data_ingestion", "excel"])
 def ingest_excel(state: InvoiceState):
     """Ingest vendor Excel file and extract total amount."""
-    total_amount = Utility.ingest_vendor_excel(state["file_path"])
+    excel_total, vendor_stats = Utility.ingest_vendor_excel(state["file_path"])
 
     result = {
         **state,
-        "excel_total": float(total_amount)
+        "excel_total": excel_total,
+        "vendor_stats": vendor_stats,
     }
     
     # Add rich metadata for tracing

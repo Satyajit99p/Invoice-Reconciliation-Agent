@@ -11,9 +11,13 @@ from typing import Dict, Any, List, Optional
 from dataclasses import dataclass
 from enum import Enum
 
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
+
 import ollama
 
-from extensions.config import config
+from evaluation.config import config
 
 logger = logging.getLogger(__name__)
 
@@ -51,20 +55,33 @@ class LLMJudge:
     def _validate_model(self):
         """Verify that the specified model is available in Ollama."""
         try:
-            models = ollama.list()
-            available_models = [model["name"] for model in models.get("models", [])]
-            
-            if self.model_name not in available_models:
+            models_resp = ollama.list()
+            # Handle both old dict API (ollama <0.3) and new object API (ollama 0.3+)
+            if hasattr(models_resp, "models"):
+                available_models = [
+                    m.model if hasattr(m, "model") else m.get("name", "")
+                    for m in models_resp.models
+                ]
+            else:
+                available_models = [m["name"] for m in models_resp.get("models", [])]
+
+            # Normalize: strip tags like ":latest" for comparison
+            normalized = {m.split(":")[0]: m for m in available_models}
+            judge_base = self.model_name.split(":")[0]
+
+            if self.model_name not in available_models and judge_base not in normalized:
                 logger.warning(f"Model {self.model_name} not found in Ollama. Available: {available_models}")
-                # Try to use first available model as fallback
                 if available_models:
                     self.model_name = available_models[0]
                     logger.info(f"Using fallback model: {self.model_name}")
                 else:
                     raise RuntimeError("No Ollama models available")
+            elif self.model_name not in available_models and judge_base in normalized:
+                self.model_name = normalized[judge_base]
+                logger.info(f"Using judge model: {self.model_name}")
             else:
                 logger.info(f"Using judge model: {self.model_name}")
-                
+
         except Exception as e:
             logger.error(f"Failed to validate Ollama model: {e}")
             raise
@@ -252,10 +269,12 @@ Be objective and provide specific examples from the response to support your sco
                     }
                 )
                 
-                # Parse response
-                judgment_data = self._parse_judgment_response(
-                    ollama_response["message"]["content"]
-                )
+                # Parse response — handle both old dict API and new object API
+                if hasattr(ollama_response, "message"):
+                    response_text = ollama_response.message.content
+                else:
+                    response_text = ollama_response["message"]["content"]
+                judgment_data = self._parse_judgment_response(response_text)
                 
                 # Create judgment result
                 judgment = JudgmentResult(

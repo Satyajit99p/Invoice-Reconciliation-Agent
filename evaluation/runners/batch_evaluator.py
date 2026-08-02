@@ -15,10 +15,17 @@ import sys
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
 from agent.langgraph_orchestrator_traced import run_invoice_reconciliation
-from evaluation.metrics.ragas_evaluator import RagasEvaluator, evaluate_pipeline_with_ragas
-from evaluation.metrics.custom_metrics import CustomMetricsEvaluator, evaluate_reconciliation_pipeline
+from evaluation.metrics.ragas_evaluator import RagasEvaluator
+from evaluation.metrics.custom_metrics import CustomMetricsEvaluator
 from evaluation.tracing import tracer
 from evaluation.config import config
+
+try:
+    from extensions.evaluation.judge import LLMJudge, JudgmentCriterion
+    LLM_JUDGE_AVAILABLE = True
+except Exception as _judge_import_err:
+    LLM_JUDGE_AVAILABLE = False
+    print(f"Warning: LLM Judge not available: {_judge_import_err}")
 
 
 @dataclass
@@ -35,6 +42,7 @@ class EvaluationResult:
     # Evaluation metrics
     ragas_scores: Optional[Dict[str, Any]]
     custom_metrics: Optional[Dict[str, Any]]
+    llm_judge_scores: Optional[Dict[str, Any]]
     
     # Metadata
     timestamp: str
@@ -54,6 +62,7 @@ class BatchEvaluationReport:
     # Aggregate metrics
     ragas_summary: Optional[Dict[str, Any]]
     custom_metrics_summary: Dict[str, Any]
+    llm_judge_summary: Optional[Dict[str, Any]]
     
     # Individual results
     detailed_results: List[EvaluationResult]
@@ -65,17 +74,19 @@ class BatchEvaluationReport:
 class BatchEvaluator:
     """Batch evaluator for invoice reconciliation pipeline."""
     
-    def __init__(self, 
+    def __init__(self,
                  enable_ragas: bool = True,
                  enable_custom_metrics: bool = True,
                  enable_tracing: bool = True,
+                 enable_llm_judge: bool = True,
                  financial_tolerance: float = 0.01):
         """Initialize batch evaluator."""
         self.enable_ragas = enable_ragas
         self.enable_custom_metrics = enable_custom_metrics
         self.enable_tracing = enable_tracing
+        self.enable_llm_judge = enable_llm_judge
         self.financial_tolerance = financial_tolerance
-        
+
         # Initialize evaluators
         if self.enable_ragas:
             try:
@@ -84,10 +95,23 @@ class BatchEvaluator:
                 print("Warning: Ragas not available, skipping Ragas evaluation")
                 self.enable_ragas = False
                 self.ragas_evaluator = None
-        
+
         if self.enable_custom_metrics:
             self.custom_evaluator = CustomMetricsEvaluator(financial_tolerance=financial_tolerance)
-        
+
+        if self.enable_llm_judge and LLM_JUDGE_AVAILABLE:
+            try:
+                self.llm_judge = LLMJudge()
+                print(f"LLM Judge initialized with model: {self.llm_judge.model_name}")
+            except Exception as e:
+                print(f"Warning: LLM Judge initialization failed: {e}")
+                self.enable_llm_judge = False
+                self.llm_judge = None
+        else:
+            self.llm_judge = None
+            if self.enable_llm_judge and not LLM_JUDGE_AVAILABLE:
+                self.enable_llm_judge = False
+
         # Enable tracing if requested
         if self.enable_tracing:
             from evaluation.tracing import enable_tracing
@@ -136,29 +160,63 @@ class BatchEvaluator:
                 pipeline_result=pipeline_result,
                 ragas_scores=None,
                 custom_metrics=None,
+                llm_judge_scores=None,
                 timestamp=datetime.now().isoformat(),
                 ground_truth=ground_truth
             )
-            
+
             # Run Ragas evaluation if enabled
             if self.enable_ragas and self.ragas_evaluator:
                 try:
-                    ragas_report = evaluate_pipeline_with_ragas([pipeline_result], [ground_truth])
-                    result.ragas_scores = ragas_report
+                    evaluation_inputs = self.ragas_evaluator.prepare_evaluation_data(
+                        [pipeline_result], [ground_truth]
+                    )
+                    ragas_results = self.ragas_evaluator.evaluate_batch(evaluation_inputs)
+                    result.ragas_scores = self.ragas_evaluator.generate_ragas_report(ragas_results)
                 except Exception as e:
                     print(f"Ragas evaluation failed for {invoice_id}: {e}")
                     result.ragas_scores = {"error": str(e)}
-            
+
             # Run custom metrics evaluation
             if self.enable_custom_metrics and self.custom_evaluator:
                 try:
-                    custom_report = evaluate_reconciliation_pipeline(
-                        [pipeline_result], [ground_truth], self.financial_tolerance
-                    )
-                    result.custom_metrics = custom_report
+                    metrics = self.custom_evaluator.evaluate_batch([pipeline_result], [ground_truth])
+                    result.custom_metrics = self.custom_evaluator.generate_metrics_report(metrics)
                 except Exception as e:
                     print(f"Custom metrics evaluation failed for {invoice_id}: {e}")
                     result.custom_metrics = {"error": str(e)}
+
+            # Run LLM Judge evaluation if enabled
+            if self.enable_llm_judge and self.llm_judge:
+                try:
+                    query = self._build_judge_query(pipeline_result)
+                    response = pipeline_result.get("analysis", "") or ""
+                    contexts = self._extract_judge_contexts(pipeline_result)
+                    sql_results = self._extract_sql_results(pipeline_result)
+
+                    judgment = self.llm_judge.evaluate_response(
+                        query=query,
+                        response=response,
+                        context=contexts,
+                        sql_results=sql_results,
+                    )
+                    result.llm_judge_scores = {
+                        "overall_score": judgment.overall_score,
+                        "overall_score_normalized": judgment.overall_score / 5.0,
+                        "summary": judgment.summary,
+                        "criteria": {
+                            k: {
+                                "score": v.score,
+                                "score_normalized": v.score / 5.0,
+                                "reasoning": v.reasoning,
+                            }
+                            for k, v in judgment.individual_scores.items()
+                        },
+                    }
+                    print(f"  LLM Judge score: {judgment.overall_score:.1f}/5 — {judgment.summary}")
+                except Exception as e:
+                    print(f"LLM Judge evaluation failed for {invoice_id}: {e}")
+                    result.llm_judge_scores = {"error": str(e)}
             
             # Log to LangSmith if tracing enabled
             if self.enable_tracing:
@@ -207,6 +265,7 @@ class BatchEvaluator:
                 pipeline_result=None,
                 ragas_scores=None,
                 custom_metrics=None,
+                llm_judge_scores=None,
                 timestamp=datetime.now().isoformat(),
                 ground_truth=ground_truth
             )
@@ -275,14 +334,22 @@ class BatchEvaluator:
         # Aggregate custom metrics
         custom_metrics_summary = {}
         if self.enable_custom_metrics:
-            successful_custom = [r.custom_metrics for r in results 
+            successful_custom = [r.custom_metrics for r in results
                                if r.success and r.custom_metrics and "error" not in r.custom_metrics]
             if successful_custom:
                 custom_metrics_summary = self._aggregate_custom_metrics(successful_custom)
-        
+
+        # Aggregate LLM Judge results
+        llm_judge_summary = None
+        if self.enable_llm_judge:
+            successful_judge = [r.llm_judge_scores for r in results
+                                if r.success and r.llm_judge_scores and "error" not in r.llm_judge_scores]
+            if successful_judge:
+                llm_judge_summary = self._aggregate_llm_judge_results(successful_judge)
+
         # Create report
         evaluation_id = f"batch_eval_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        
+
         report = BatchEvaluationReport(
             evaluation_id=evaluation_id,
             timestamp=datetime.now().isoformat(),
@@ -292,11 +359,13 @@ class BatchEvaluator:
             average_execution_time=average_execution_time,
             ragas_summary=ragas_summary,
             custom_metrics_summary=custom_metrics_summary,
+            llm_judge_summary=llm_judge_summary,
             detailed_results=results,
             evaluation_config={
                 "enable_ragas": self.enable_ragas,
                 "enable_custom_metrics": self.enable_custom_metrics,
                 "enable_tracing": self.enable_tracing,
+                "enable_llm_judge": self.enable_llm_judge,
                 "financial_tolerance": self.financial_tolerance,
                 "test_data_dir": test_data_dir,
                 "max_cases": max_cases
@@ -396,6 +465,70 @@ class BatchEvaluator:
             "aggregated_scores": aggregate
         }
     
+    def _build_judge_query(self, pipeline_result: Dict[str, Any]) -> str:
+        """Build a concise query string for the LLM judge from pipeline output."""
+        parts = []
+        for key, label in [
+            ("missing_tracking", "missing tracking"),
+            ("duplicate_tracking", "duplicate tracking"),
+            ("mismatched_invoicelines", "mismatched lines"),
+            ("failed_invoicelines", "failed lines"),
+        ]:
+            items = pipeline_result.get(key, [])
+            if items:
+                parts.append(f"{len(items)} {label}")
+        summary = "; ".join(parts) if parts else "no discrepancies"
+        return f"Analyze invoice reconciliation discrepancies and provide root cause analysis: {summary}"
+
+    def _extract_judge_contexts(self, pipeline_result: Dict[str, Any]) -> List[str]:
+        """Extract business rules as context strings for the judge."""
+        rules = pipeline_result.get("business_rules", "")
+        if isinstance(rules, list):
+            return [str(r) for r in rules if r]
+        if isinstance(rules, str):
+            return [r.strip() for r in rules.split("\n") if r.strip()]
+        return []
+
+    def _extract_sql_results(self, pipeline_result: Dict[str, Any]) -> Dict[str, Any]:
+        """Extract structured discrepancy data as SQL-results proxy for the judge."""
+        return {
+            k: pipeline_result.get(k, [])
+            for k in ("missing_tracking", "duplicate_tracking",
+                      "mismatched_invoicelines", "failed_invoicelines")
+        }
+
+    def _aggregate_llm_judge_results(self, judge_results: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Aggregate LLM Judge scores across multiple evaluations."""
+        if not judge_results:
+            return {}
+
+        overall_scores = [r["overall_score_normalized"] for r in judge_results]
+
+        # Collect per-criterion scores
+        criteria_scores: Dict[str, List[float]] = {}
+        for r in judge_results:
+            for criterion, data in r.get("criteria", {}).items():
+                criteria_scores.setdefault(criterion, []).append(data["score_normalized"])
+
+        aggregated_criteria = {
+            c: {
+                "mean": sum(v) / len(v),
+                "min": min(v),
+                "max": max(v),
+            }
+            for c, v in criteria_scores.items()
+        }
+
+        return {
+            "total_evaluations": len(judge_results),
+            "overall": {
+                "mean": sum(overall_scores) / len(overall_scores),
+                "min": min(overall_scores),
+                "max": max(overall_scores),
+            },
+            "criteria": aggregated_criteria,
+        }
+
     def save_report(self, report: BatchEvaluationReport, output_dir: str):
         """Save evaluation report to file."""
         os.makedirs(output_dir, exist_ok=True)
@@ -438,7 +571,13 @@ class BatchEvaluator:
                 avg_scores = result.ragas_scores["summary"].get("average_scores", {})
                 for metric, score in avg_scores.items():
                     row[f"ragas_{metric}"] = score
-            
+
+            # Add LLM Judge scores if available
+            if result.llm_judge_scores and "error" not in result.llm_judge_scores:
+                row["judge_overall"] = result.llm_judge_scores.get("overall_score_normalized", 0)
+                for crit, data in result.llm_judge_scores.get("criteria", {}).items():
+                    row[f"judge_{crit}"] = data.get("score_normalized", 0)
+
             summary_data.append(row)
         
         df = pd.DataFrame(summary_data)

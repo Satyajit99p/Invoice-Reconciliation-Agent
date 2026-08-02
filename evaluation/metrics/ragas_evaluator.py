@@ -2,25 +2,71 @@
 Ragas evaluation metrics for invoice reconciliation pipeline.
 """
 
+import os
+import sys
 import json
-import asyncio
 from typing import Dict, List, Any, Optional
 from dataclasses import dataclass
 import pandas as pd
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
+from evaluation.config import config as eval_config
 
 try:
     from ragas import evaluate
     from ragas.metrics import (
         faithfulness,
-        answer_relevancy, 
+        answer_relevancy,
         context_precision,
         context_recall
     )
     from datasets import Dataset
     RAGAS_AVAILABLE = True
-except ImportError:
+except ImportError as e:
     RAGAS_AVAILABLE = False
-    print("Warning: Ragas not available. Install with: pip install ragas")
+    print("Warning: Ragas not available. Install with: pip install ragas",e)
+
+# Try to build an Ollama-backed LLM/embeddings wrapper for RAGAS
+_ragas_llm = None
+_ragas_embeddings = None
+
+def _setup_ragas_ollama():
+    """Configure RAGAS to use local Ollama instead of OpenAI."""
+    global _ragas_llm, _ragas_embeddings
+    if not RAGAS_AVAILABLE:
+        return
+    try:
+        from langchain_ollama import ChatOllama, OllamaEmbeddings
+
+        ollama_llm = ChatOllama(
+            model=eval_config.LLM_MODEL,
+            base_url=eval_config.LLM_BASE_URL,
+            temperature=0.0,
+            # Instruct the model to return only raw JSON with no surrounding text,
+            # which is required by RAGAS's strict output parsers.
+            system="You are a JSON-only assistant. Always respond with valid JSON and nothing else. No explanations, no markdown, no code blocks.",
+        )
+        ollama_emb = OllamaEmbeddings(
+            model=eval_config.LLM_MODEL,
+            base_url=eval_config.LLM_BASE_URL,
+        )
+
+        # ragas 0.4.x wraps langchain objects
+        try:
+            from ragas.llms import LangchainLLMWrapper
+            from ragas.embeddings import LangchainEmbeddingsWrapper
+            _ragas_llm = LangchainLLMWrapper(ollama_llm)
+            _ragas_embeddings = LangchainEmbeddingsWrapper(ollama_emb)
+        except ImportError:
+            # Older ragas that accepts langchain objects directly
+            _ragas_llm = ollama_llm
+            _ragas_embeddings = ollama_emb
+
+        print(f"RAGAS configured with Ollama model: {eval_config.LLM_MODEL}")
+    except Exception as e:
+        print(f"Warning: Could not configure Ollama for RAGAS ({e}). Falling back to default LLM.")
+
+_setup_ragas_ollama()
 
 
 @dataclass
@@ -65,8 +111,8 @@ class RagasEvaluator:
             # Extract the question/query from the discrepancies
             question = self._build_evaluation_question(result)
             
-            # Extract the LLM analysis as the answer
-            answer = result.get("analysis", "")
+            # Convert JSON analysis to natural language so RAGAS can extract statements
+            answer = self._analysis_to_text(result.get("analysis", ""))
             
             # Extract business rules as contexts
             contexts = self._extract_contexts(result)
@@ -134,54 +180,88 @@ class RagasEvaluator:
         
         return json.dumps(gt_answer, indent=2)
     
+    def _analysis_to_text(self, analysis: Any) -> str:
+        """Convert JSON analysis output to a natural language string for RAGAS."""
+        if not analysis:
+            return "No analysis was generated."
+        try:
+            data = json.loads(analysis) if isinstance(analysis, str) else analysis
+            parts = []
+            issues = data.get("issue_classification") or []
+            if issues:
+                parts.append("Issue classification: " + "; ".join(str(i) for i in issues))
+            causes = data.get("root_cause") or []
+            if causes:
+                parts.append("Root cause: " + "; ".join(str(c) for c in causes))
+            fixes = data.get("recommended_fixes") or []
+            if fixes:
+                parts.append("Recommended fixes: " + "; ".join(str(f) for f in fixes))
+            status = data.get("status") or data.get("reconciliation_status")
+            if status:
+                parts.append(f"Reconciliation status: {status}")
+            return ". ".join(parts) if parts else str(analysis)
+        except (json.JSONDecodeError, TypeError, AttributeError):
+            return str(analysis)
+
     def evaluate_batch(self, evaluation_inputs: List[EvaluationInput]) -> List[RagasResults]:
         """Evaluate a batch of inputs using Ragas metrics."""
         if not evaluation_inputs:
             return []
-        
-        # Convert to Dataset format expected by Ragas
+
+        # Build dataset — only include context_recall when ground_truth is available
+        has_ground_truth = all(inp.ground_truth for inp in evaluation_inputs)
+
         data = {
             "question": [inp.question for inp in evaluation_inputs],
             "answer": [inp.answer for inp in evaluation_inputs],
             "contexts": [inp.contexts for inp in evaluation_inputs],
         }
-        
-        # Add ground truth if available
-        if all(inp.ground_truth for inp in evaluation_inputs):
+
+        active_metrics = [faithfulness, answer_relevancy, context_precision]
+        if has_ground_truth:
             data["ground_truth"] = [inp.ground_truth for inp in evaluation_inputs]
-        
+            active_metrics.append(context_recall)
+
         dataset = Dataset.from_dict(data)
-        
+
         try:
-            # Run Ragas evaluation
-            results = evaluate(
-                dataset=dataset,
-                metrics=self.metrics,
-            )
-            
-            # Convert results to RagasResults objects
+            # Run Ragas evaluation with Ollama LLM if available
+            eval_kwargs: Dict[str, Any] = {"dataset": dataset, "metrics": active_metrics}
+            if _ragas_llm is not None:
+                eval_kwargs["llm"] = _ragas_llm
+            if _ragas_embeddings is not None:
+                eval_kwargs["embeddings"] = _ragas_embeddings
+
+            results = evaluate(**eval_kwargs)
+
+            # ragas 0.4.x returns EvaluationResult; per-sample scores live in to_pandas()
+            df = results.to_pandas()
+
+            def _safe(col: str, idx: int) -> float:
+                if col not in df.columns:
+                    return 0.0
+                val = df[col].iloc[idx]
+                return float(val) if not pd.isna(val) else 0.0
+
             ragas_results = []
             for i in range(len(evaluation_inputs)):
-                faithfulness_score = results["faithfulness"][i] if "faithfulness" in results else 0.0
-                relevancy_score = results["answer_relevancy"][i] if "answer_relevancy" in results else 0.0
-                precision_score = results["context_precision"][i] if "context_precision" in results else 0.0
-                recall_score = results["context_recall"][i] if "context_recall" in results else 0.0
-                
-                overall_score = (faithfulness_score + relevancy_score + precision_score + recall_score) / 4
-                
+                f = _safe("faithfulness", i)
+                r = _safe("answer_relevancy", i)
+                p = _safe("context_precision", i)
+                rc = _safe("context_recall", i)
+                overall_score = (f + r + p + rc) / 4
                 ragas_results.append(RagasResults(
-                    faithfulness_score=faithfulness_score,
-                    answer_relevancy_score=relevancy_score,
-                    context_precision_score=precision_score,
-                    context_recall_score=recall_score,
+                    faithfulness_score=f,
+                    answer_relevancy_score=r,
+                    context_precision_score=p,
+                    context_recall_score=rc,
                     overall_score=overall_score
                 ))
-            
+
             return ragas_results
-            
+
         except Exception as e:
             print(f"Error during Ragas evaluation: {e}")
-            # Return default results on error
             return [RagasResults(
                 faithfulness_score=0.0,
                 answer_relevancy_score=0.0,

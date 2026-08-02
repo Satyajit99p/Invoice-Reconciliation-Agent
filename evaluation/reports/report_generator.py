@@ -282,10 +282,10 @@ class EvaluationReportGenerator:
         if ragas_summary and "aggregated_scores" in ragas_summary:
             html += "<h3>Ragas Metrics Performance</h3>\n"
             scores = ragas_summary["aggregated_scores"]
-            
+
             html += "<table>\n"
             html += "<tr><th>Ragas Metric</th><th>Mean Score</th><th>Min Score</th><th>Max Score</th></tr>\n"
-            
+
             for metric, values in scores.items():
                 if isinstance(values, dict) and "mean" in values:
                     html += f"""
@@ -296,9 +296,47 @@ class EvaluationReportGenerator:
                         <td>{values['max']:.3f}</td>
                     </tr>
                     """
-            
+
             html += "</table>\n"
-        
+
+        # LLM Judge Analysis
+        judge_summary = report_data.get("llm_judge_summary")
+        if judge_summary and "criteria" in judge_summary:
+            html += "<h3>LLM-as-a-Judge Scores (1–5 scale, normalized to 0–1)</h3>\n"
+            overall = judge_summary.get("overall", {})
+            html += f"""
+            <p>
+                <strong>Overall Judge Score:</strong>
+                {overall.get('mean', 0):.3f}
+                (min: {overall.get('min', 0):.3f}, max: {overall.get('max', 0):.3f})
+            </p>
+            """
+
+            html += "<table>\n"
+            html += "<tr><th>Criterion</th><th>Mean Score (0–1)</th><th>Min</th><th>Max</th><th>Rating</th></tr>\n"
+
+            for criterion, values in judge_summary["criteria"].items():
+                if isinstance(values, dict) and "mean" in values:
+                    mean_val = values["mean"]
+                    if mean_val >= 0.8:
+                        rating = '<span class="success">Excellent</span>'
+                    elif mean_val >= 0.6:
+                        rating = '<span style="color: #f39c12;">Good</span>'
+                    else:
+                        rating = '<span class="failure">Needs Improvement</span>'
+
+                    html += f"""
+                    <tr>
+                        <td>{criterion.replace('_', ' ').title()}</td>
+                        <td>{mean_val:.3f}</td>
+                        <td>{values['min']:.3f}</td>
+                        <td>{values['max']:.3f}</td>
+                        <td>{rating}</td>
+                    </tr>
+                    """
+
+            html += "</table>\n"
+
         return html
     
     def _generate_detailed_results_html(self, report_data: Dict[str, Any]) -> str:
@@ -375,10 +413,20 @@ class EvaluationReportGenerator:
                 <img src="plots/execution_times.png" alt="Execution Time Analysis">
             </div>
             """
-            
+
+            # Generate LLM Judge plot if data exists
+            if report_data.get("llm_judge_summary"):
+                self._create_llm_judge_plot(report_data, plots_subdir)
+                html += """
+                <div class="plot-container">
+                    <h3>LLM-as-a-Judge Scores by Criterion</h3>
+                    <img src="plots/llm_judge_scores.png" alt="LLM Judge Scores">
+                </div>
+                """
+
         except Exception as e:
             html += f"<p>Error generating plots: {str(e)}</p>\n"
-        
+
         return html
     
     def _create_performance_distribution_plot(self, report_data: Dict[str, Any], plots_dir: str):
@@ -481,6 +529,78 @@ class EvaluationReportGenerator:
             plt.savefig(os.path.join(plots_dir, 'execution_times.png'), dpi=300, bbox_inches='tight')
             plt.close()
     
+    def _create_llm_judge_plot(self, report_data: Dict[str, Any], plots_dir: str):
+        """Create a grouped bar chart for LLM Judge criterion scores."""
+        judge_summary = report_data.get("llm_judge_summary", {})
+        criteria = judge_summary.get("criteria", {})
+        detailed_results = report_data.get("detailed_results", [])
+
+        if not criteria:
+            return
+
+        criterion_names = list(criteria.keys())
+        mean_scores = [criteria[c]["mean"] for c in criterion_names]
+        min_scores = [criteria[c]["min"] for c in criterion_names]
+        max_scores = [criteria[c]["max"] for c in criterion_names]
+
+        x = range(len(criterion_names))
+        labels = [c.replace("_", " ").title() for c in criterion_names]
+
+        fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+
+        # Left: summary bar chart with error bars
+        ax1 = axes[0]
+        errors_low = [m - mn for m, mn in zip(mean_scores, min_scores)]
+        errors_high = [mx - m for m, mx in zip(mean_scores, max_scores)]
+        bars = ax1.bar(x, mean_scores, color="#5b9bd5", alpha=0.85,
+                       yerr=[errors_low, errors_high], capsize=5, error_kw={"ecolor": "#333"})
+        ax1.set_xticks(list(x))
+        ax1.set_xticklabels(labels, rotation=20, ha="right")
+        ax1.set_ylim(0, 1.05)
+        ax1.set_ylabel("Score (0–1)")
+        ax1.set_title("LLM Judge — Average Scores by Criterion")
+        ax1.axhline(0.6, color="orange", linestyle="--", linewidth=1, label="Good threshold (0.6)")
+        ax1.axhline(0.8, color="green", linestyle="--", linewidth=1, label="Excellent threshold (0.8)")
+        ax1.legend(fontsize=8)
+        ax1.grid(axis="y", alpha=0.3)
+        for bar, val in zip(bars, mean_scores):
+            ax1.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.02,
+                     f"{val:.2f}", ha="center", va="bottom", fontsize=9)
+
+        # Right: per-test-case heatmap
+        ax2 = axes[1]
+        case_ids = []
+        heatmap_data = []
+        for r in detailed_results:
+            jscores = r.get("llm_judge_scores")
+            if jscores and "error" not in jscores and jscores.get("criteria"):
+                case_ids.append(r.get("test_case_id", "?")[-12:])
+                row = [jscores["criteria"].get(c, {}).get("score_normalized", 0) for c in criterion_names]
+                heatmap_data.append(row)
+
+        if heatmap_data:
+            import numpy as np
+            mat = np.array(heatmap_data)
+            im = ax2.imshow(mat, aspect="auto", cmap="RdYlGn", vmin=0, vmax=1)
+            ax2.set_xticks(range(len(criterion_names)))
+            ax2.set_xticklabels(labels, rotation=25, ha="right", fontsize=8)
+            ax2.set_yticks(range(len(case_ids)))
+            ax2.set_yticklabels(case_ids, fontsize=7)
+            ax2.set_title("LLM Judge — Per-Case Heatmap")
+            plt.colorbar(im, ax=ax2, label="Score (0–1)")
+            for i in range(len(case_ids)):
+                for j in range(len(criterion_names)):
+                    ax2.text(j, i, f"{mat[i, j]:.2f}", ha="center", va="center",
+                             fontsize=7, color="black")
+        else:
+            ax2.text(0.5, 0.5, "No per-case judge data", ha="center", va="center",
+                     transform=ax2.transAxes)
+            ax2.set_title("LLM Judge — Per-Case Heatmap")
+
+        plt.tight_layout()
+        plt.savefig(os.path.join(plots_dir, "llm_judge_scores.png"), dpi=150, bbox_inches="tight")
+        plt.close()
+
     def _generate_recommendations_html(self, report_data: Dict[str, Any]) -> str:
         """Generate recommendations section."""
         html = "<h2>Recommendations</h2>\n"

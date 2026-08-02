@@ -28,7 +28,11 @@ class EvaluationConfig:
     
     # Model Configuration
     LLM_MODEL: str = "llama3.2"
-    LLM_BASE_URL: str = "http://localhost:11434"
+    LLM_BASE_URL: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+
+    # LLM Judge Configuration
+    EVAL_JUDGE_MODEL: str = os.getenv("EVAL_JUDGE_MODEL", "llama3.2")
+    OLLAMA_HOST: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
     
     # ChromaDB Configuration
     CHROMA_COLLECTION_NAME: str = "invoice_reconciliation_rules"
